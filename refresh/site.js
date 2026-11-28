@@ -1806,7 +1806,7 @@ document.addEventListener('click', function (e) {
     if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
-  if (/^\/(?!\/)/.test(href) && !/\.(html?|pdf|png|jpe?g|svg|webp|xml|txt|json|js|css|zip|docx?|pptx?|xlsx?)(\?|#|$)/i.test(href) && !/^\/(legal|admin|tools|school|study-hub)(\/|$)/.test(href)) {
+  if (/^\/(?!\/)/.test(href) && !/\.(html?|pdf|png|jpe?g|svg|webp|xml|txt|json|js|css|zip|docx?|pptx?|xlsx?)(\?|#|$)/i.test(href) && !/^\/(legal|admin|tools|school|study-hub|prorevise)(\/|$)/.test(href)) {
     e.preventDefault();
     if (!a.getAttribute('onclick')) go(href);
   }
@@ -8149,7 +8149,7 @@ async function waitForRA10Sdk(timeoutMs) {
   const ssSet = (k) => { try { sessionStorage.setItem(k, '1'); } catch (e) {} };
 
   function busy() {
-    return !!document.querySelector('#transition-popup-overlay, #profile-setup-overlay.open, .auth-overlay.open, #cf-ann-pop, .ra10u-overlay, #ra10-profile-card, .unit-menu-hint, #shfree-pop')
+    return !!document.querySelector('#transition-popup-overlay, #profile-setup-overlay.open, .auth-overlay.open, #cf-ann-pop, .ra10u-overlay, #ra10-profile-card, .unit-menu-hint, #shfree-pop, #prv-pop')
       || document.body.classList.contains('unit-shell-mode');
   }
 
@@ -8157,12 +8157,14 @@ async function waitForRA10Sdk(timeoutMs) {
     if (window.ra10SeenReady) await window.ra10SeenReady();
     if (ssGet(SESSION_KEY) || (signedIn() && lsGet(KEY))) return;
     if (/^\/study-hub/.test(location.pathname)) return;
+    // The ProRevise move notice goes first; never stack this one straight after it in the same session.
+    if (ssGet('ra10_prorevise_session_closed')) return;
     if (busy()) { if (++tries < 20) setTimeout(maybeShow, 4000); return; }
     show();
   }
 
   function show() {
-    const img = (name, cls, alt) => `<img class="${cls}" src="/refresh/home/${name}.webp?v=2" alt="${alt}" loading="eager" decoding="async">`;
+    const img =(name, cls, alt) => `<img class="${cls}" src="/refresh/home/${name}.webp?v=2" alt="${alt}" loading="eager" decoding="async">`;
     const ov = document.createElement('div');
     ov.id = 'shfree-pop';
     ov.className = 'shfree-ov';
@@ -8183,7 +8185,7 @@ async function waitForRA10Sdk(timeoutMs) {
           <li>Lessons on any topic</li>
           <li>Exam questions, properly marked</li>
         </ul>
-        <p class="shfree-cost">Each lesson uses 5 of your AI usage. Premium, coming soon, has no limits.</p>
+        <p class="shfree-cost">Each lesson uses 5 of your AI usage. Pro, coming soon, gives you higher limits.</p>
         <div class="shfree-acts">
           <a class="shfree-btn pri" href="/study-hub/" data-try>Try Study Hub</a>
           <button type="button" class="shfree-btn" data-got>Got it</button>
@@ -8215,6 +8217,87 @@ async function waitForRA10Sdk(timeoutMs) {
   }
 
   const start = () => setTimeout(maybeShow, 2500);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
+/* "RA10 is moving to ProRevise" announcement (2026-11-28). Same rules as the Study Hub popup:
+   signed in, "Got it" / "See what's coming" stores ra10_prorevise_popup_seen_v1 (mirrored to
+   profiles.seen_flags by the SDK); otherwise hidden for this browser session only.
+   Shown before the Study Hub popup, which waits while this one is open. */
+(function initProRevisePopup() {
+  const KEY = 'ra10_prorevise_popup_seen_v1';
+  const SESSION_KEY = 'ra10_prorevise_session_closed';
+  let tries = 0;
+  const signedIn = () => !!(window.RA10 && RA10.isLoggedIn && RA10.isLoggedIn());
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const ssGet = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const ssSet = (k) => { try { sessionStorage.setItem(k, '1'); } catch (e) {} };
+
+  function busy() {
+    return !!document.querySelector('#transition-popup-overlay, #profile-setup-overlay.open, .auth-overlay.open, #cf-ann-pop, .ra10u-overlay, #ra10-profile-card, .unit-menu-hint, #shfree-pop, #prv-pop')
+      || document.body.classList.contains('unit-shell-mode');
+  }
+
+  async function maybeShow() {
+    if (window.ra10SeenReady) await window.ra10SeenReady();
+    if (ssGet(SESSION_KEY) || (signedIn() && lsGet(KEY))) return;
+    if (/^\/(prorevise|study-hub|admin|legal)(\/|$)/.test(location.pathname)) return;
+    if (busy()) { if (++tries < 20) setTimeout(maybeShow, 4000); return; }
+    show();
+  }
+
+  function show() {
+    const ov = document.createElement('div');
+    ov.id = 'prv-pop';
+    ov.className = 'shfree-ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-labelledby', 'prv-title');
+    ov.innerHTML = `<div class="shfree-card">
+      <button type="button" class="shfree-x" data-x aria-label="Close">✕</button>
+      <div class="prv-art" aria-hidden="true">
+        <span class="prv-chip old">ra10.co.uk</span>
+        <span class="prv-arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="prv-chip new">ProRevise.co.uk</span>
+      </div>
+      <div class="shfree-body">
+        <span class="shfree-tag">Coming very soon</span>
+        <h2 id="prv-title">RA10 is moving to ProRevise</h2>
+        <p>RA10 will soon become <strong>ProRevise.co.uk</strong>. Your account and everything in it move over automatically. You won't lose anything, and it will be better and faster, with even smarter AI.</p>
+        <ul class="shfree-pts">
+          <li>Accounts moved for you</li>
+          <li>XP, progress and work kept</li>
+          <li>Simple and seamless</li>
+        </ul>
+        <p class="shfree-cost">You may need to reset your password once. It will take a minute, and we'll send a simple step-by-step guide before the move.</p>
+        <div class="shfree-acts">
+          <a class="shfree-btn pri" href="/prorevise/" data-more>See what's coming</a>
+          <button type="button" class="shfree-btn" data-got>Got it</button>
+        </div>
+      </div>
+    </div>`;
+    const opener = document.activeElement;
+    const remember = () => { if (signedIn()) { try { localStorage.setItem(KEY, '1'); } catch (e) {} } ssSet(SESSION_KEY); };
+    const close = (keep) => {
+      if (keep) remember(); else ssSet(SESSION_KEY);
+      document.removeEventListener('keydown', onKey, true);
+      ov.classList.add('out');
+      setTimeout(() => ov.remove(), 180);
+      if (opener && opener.focus && document.contains(opener)) { try { opener.focus(); } catch (e) {} }
+    };
+    const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); close(false); } };
+    ov.addEventListener('click', (e) => {
+      if (e.target === ov || e.target.closest('[data-x]')) close(false);
+      else if (e.target.closest('[data-got]')) close(true);
+      else if (e.target.closest('[data-more]')) remember();
+    });
+    document.addEventListener('keydown', onKey, true);
+    document.documentElement.appendChild(ov);
+    setTimeout(() => { const b = ov.querySelector('[data-got]'); if (b) b.focus(); }, 60);
+  }
+
+  const start = () => setTimeout(maybeShow, 1800);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
