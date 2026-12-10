@@ -12,7 +12,7 @@ for (const slug of slugs) {
     const js = path.join(ROOT, slug, u, 'js');
     const ctx = { console, localStorage: { getItem: () => null, setItem() {} }, location: { pathname: '/' + slug + '/' + u } };
     ctx.window = ctx; vm.createContext(ctx);
-    const files = ['cfg.js', 'spec.js', '../../../shared-aaq/biz-bank.js', 'bank.js', 'quiz.js', 'cards.js', 'papers-data.js', 'papers-ra10.js', 'assignment-data.js', 'assignment-help.js'];
+    const files = ['cfg.js', 'spec.js', '../../shared/sci-draw.js', '../../../shared-aaq/biz-bank.js', 'bank.js', 'quiz.js', 'cards.js', 'papers-data.js', 'papers-ra10.js', 'assignment-data.js', 'assignment-help.js'];
     const errs = [];
     for (const f of files) {
       const p = path.join(js, f);
@@ -37,6 +37,12 @@ for (const slug of slugs) {
     if (ra.length < m.ra10) short.push('ra10 ' + ra.length + '<' + m.ra10);
     if (guideKB < m.guideKB) short.push('guide ' + guideKB + 'KB<' + m.guideKB);
     if (kind === 'exam' && sam && ra.some(p => p.total !== sam.total)) short.push('RA10 totals ' + totals + ' != SAM ' + sam.total);
+    // no published Pearson paper (e.g. Applied Science): check against the SAM total recorded in cfg.js
+    if (kind === 'exam' && !sam && ctx.BIZ_UNIT.total && ra.some(p => p.total !== ctx.BIZ_UNIT.total)) short.push('RA10 totals ' + totals + ' != SAM ' + ctx.BIZ_UNIT.total);
+    // every figure a paper uses must exist
+    const figs = ctx.BIZ_FIGURES || {};
+    const missing = [...new Set(ra.flatMap(p => p.items.flatMap(it => [it.fig, it.padFig].concat((it.ctxb || []).filter(b => b.t === 'fig').map(b => b.id)))).filter(id => id && !figs[id]))];
+    if (missing.length) short.push('missing figures ' + missing.join(','));
     if (kind === 'assignment' && help < crit) short.push('crit help ' + help + '/' + crit);
     if (errs.length || short.length) bad++;
     console.log(`${(slug + ' ' + u).padEnd(44)} ${kind.padEnd(10)} K=${String(B.KNOWLEDGE.length).padStart(3)} quiz=${String(B.QUIZ.length).padStart(3)} cards=${String(B.FLASHCARDS.length).padStart(3)} papers=${papers.length} (ra10 ${ra.length}: ${totals || '-'}) paperQs=${paperQs} guide=${guideKB}KB${kind === 'assignment' ? ' critHelp=' + help + '/' + crit : ''}  ${short.length ? 'SHORT: ' + short.join(', ') : 'OK'}${errs.length ? '  ERR: ' + errs.join(' | ') : ''}`);

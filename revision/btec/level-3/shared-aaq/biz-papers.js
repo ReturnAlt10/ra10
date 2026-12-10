@@ -103,18 +103,54 @@
     };
   }
 
+  // Every figure id used anywhere in a paper (item figures, drawing-pad figures, [[fig:id]] context lines, case blocks).
+  function paperFigIds(p) {
+    const ids = [];
+    const add = (id) => { if (id && ids.indexOf(id) < 0) ids.push(id); };
+    (p.items || []).forEach(it => {
+      add(it.fig); add(it.padFig);
+      (it.ctx || []).forEach(l => { const m = String(l).match(FIG_RE); if (m) add(m[1]); });
+      (it.ctxb || []).forEach(b => { if (b && b.t === 'fig') add(b.id); });
+    });
+    (p.partA || []).concat(p.partB || []).forEach(b => { if (b && b.t === 'fig') add(b.id); });
+    return ids;
+  }
+  // "Figure 4" (or "Figures 2 and 3") named in a question → the paper's figure with that caption number.
+  function figRefs(text) {
+    const out = [];
+    String(text || '').replace(/\bFigures?\s+(\d+)((?:\s*(?:,|and|&)\s*\d+)*)/gi, (m, a, rest) => {
+      [a].concat((rest || '').match(/\d+/g) || []).forEach(n => { if (out.indexOf(n) < 0) out.push(n); });
+      return m;
+    });
+    return out;
+  }
+  function figByNumber(p, n) {
+    const re = new RegExp('^Figure\\s+' + n + '\\b', 'i');
+    return paperFigIds(p).find(id => { const f = figOf(id); return f && re.test(f.cap || ''); }) || null;
+  }
+
   function examQuestion(p, it, c) {
     const levels = window.BIZ_LEVELS || {};
     const calc = isCalc(it);
     const ext = it.marks >= 6 && !(it.ms && it.ms.pts);   // pts: a 6+ mark item with a points-based (not levels) mark scheme
     const aim = c.classify ? c.classify(it.text + ' ' + (it.ctx || []).join(' '), it.section, it.q, p, it.text) : (c.aims[0] || 'A');
+    const scen = [((it.ctx && it.ctx.length) ? ctxPlain(it.ctx).join('\n') : (it.ctxb || []).map(blockText).join('\n')), it.fig ? figAlt(it.fig) : '', it.padFig && it.padFig !== it.fig ? figAlt(it.padFig) : ''].filter(Boolean);
+    // A later part ("Use Figure 4 …") often relies on a figure printed with an earlier part: bring it along so
+    // practice, browse and mock views can show it. Figures the paper does not have are recorded as missing.
+    const missing = [];
+    figRefs(it.text).forEach(n => {
+      if (scen.some(s => new RegExp('(^|\\n)\\[Figure\\s+' + n + '\\b', 'i').test(s))) return;
+      const id = figByNumber(p, n);
+      if (id) scen.push(figAlt(id)); else missing.push('Figure ' + n);
+    });
     const q = {
       id: p.id + '-Q' + itemLabel(it).replace(/[()]/g, ''), learning_aim: aim, topic: (c.topicFor && c.topicFor(it.text)) || ('Section ' + it.section),
       command_verb: verbOf(it.text), marks: it.marks, ao: ext ? 'AO3/AO4' : calc ? 'AO2' : 'AO1',
-      scenario: [((it.ctx && it.ctx.length) ? ctxPlain(it.ctx).join('\n') : (it.ctxb || []).map(blockText).join('\n')), it.fig ? figAlt(it.fig) : '', it.padFig && it.padFig !== it.fig ? figAlt(it.padFig) : ''].filter(Boolean).join('\n'), question: it.text,
+      scenario: scen.join('\n'), question: it.text,
       type: ext ? 'extended_levels' : calc ? 'calculation' : 'short', origin: p.source, series: p.series, spec_code: c.code, unit: c.n,
       paper_id: p.id, item_q: it.q, item_sub: it.sub || null, section: it.section, case_title: p.title,
     };
+    if (missing.length) q.fig_missing = missing;
     if (it.ms && it.ms.body) {
       const lines = msLines(it.ms.body);
       const guidance = lines.filter(l => /^(accept|do not accept|ignore|allow)/i.test(l));
@@ -132,12 +168,20 @@
     return q;
   }
 
+  // Questions that need a figure RA10 does not have are kept out of the bank (practice, browse, mocks) so nobody is
+  // asked about a figure they cannot see. They stay markable inside their paper (questionsOf adds them back).
+  const paperOnlyQs = [];
   function buildQuestions(papers, c) {
     c = c || cfg();
     const out = [];
     (papers || []).forEach(p => {
       if (p.kind === 'set') p.acts.forEach(a => out.push(setQuestion(p, a, c)));
-      else p.items.forEach(it => out.push(examQuestion(p, it, c)));
+      else p.items.forEach(it => {
+        const q = examQuestion(p, it, c);
+        if (!q.fig_missing) { out.push(q); return; }
+        const at = paperOnlyQs.findIndex(x => x.id === q.id);
+        if (at >= 0) paperOnlyQs[at] = q; else paperOnlyQs.push(q);
+      });
     });
     return out;
   }
@@ -154,7 +198,7 @@
     const getPaper = (id) => allPapers().find(p => p.id === id);
     const stateOf = (id) => { try { return JSON.parse(localStorage.getItem(STORE + id) || '{}') || {}; } catch (e) { return {}; } };
     const saveState = (id, s) => { try { localStorage.setItem(STORE + id, JSON.stringify(s)); } catch (e) {} };
-    const questionsOf = (p) => ctx.getQuestions().filter(q => q.paper_id === p.id);
+    const questionsOf = (p) => ctx.getQuestions().filter(q => q.paper_id === p.id).concat(paperOnlyQs.filter(q => q.paper_id === p.id));
     const questionFor = (p, key) => questionsOf(p).find(q => (p.kind === 'set' ? String(q.activity) === String(key) : (String(q.item_q) + (q.item_sub ? '(' + q.item_sub + ')' : '')) === String(key)));
 
     function answeredIn(p, st) {

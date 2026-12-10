@@ -1,8 +1,8 @@
 /* BTEC Level 3 IT Unit 2 — exam figures (network diagrams and floor plans) drawn as SVG.
    Registered on window.BIZ_FIGURES[id] = { cap, alt, svg }; a paper item or context line refers to one with
    fig: 'id' or a context line '[[fig:id]]'. The viewer shows them in the paper, the drawing pad uses them as the
-   base layer for "complete the diagram" questions, and the PDF download includes them. Redrawn by RA10 from the
-   Pearson sample assessment descriptions (the layout follows the original figures). */
+   base layer for "complete the diagram" questions, and the PDF download includes them. All figures are drawn by
+   RA10 for the RA10 practice papers. */
 (function () {
   'use strict';
   const INK = '#1f2937', SOFT = '#f1f5f9', BLUE = '#dbeafe', TEAL = '#ccfbf1', AMBER = '#fef3c7', ROSE = '#ffe4e6', VIOLET = '#ede9fe';
@@ -44,64 +44,6 @@
   const zone = (x, y, w, h, label, fill = '#f8fafc', right) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}" stroke="#94a3b8" stroke-dasharray="5 4"/>` + (label ? (right ? t(x + w - 12, y + 20, label, { anchor: 'end', size: 12, w: 700, fill: '#475569' }) : t(x + 12, y + 20, label, { anchor: 'start', size: 12, w: 700, fill: '#475569' })) : '');
 
   const FIG = {};
-
-  /* ── Pearson SAM, Figure 1: the incomplete BCTAA network (19th floor) ── */
-  FIG['it2-sam-f1'] = {
-    cap: 'Figure 1: BCTAA network diagram (incomplete)',
-    alt: 'Incomplete network diagram for the BCTAA system on the 19th floor: the internet connects by optical fibre to a WiFi router; the router connects by CAT6 to the main switch; the main switch connects by CAT6 to the servers, staff PCs, the electronic door control system, a Staff WiFi access point (with staff mobile devices) and a Guest WiFi access point (with guest mobile devices). The device needed for a secure internet connection is missing.',
-    svg: svg(780, 560, [
-      zone(20, 120, 740, 380, 'BCTAA offices — 19th floor', '#f8fafc', true),
-      node('cloud', 150, 62, '', { w: 170 }), t(150, 66, 'Internet', { size: 14, w: 700 }),
-      link(150, 98, 150, 168, 'fibre'),
-      node('router', 150, 188, 'WiFi router', { pos: 'left', off: 42 }),
-      // gap to the right of the router is where learners add the missing device
-      link(182, 196, 340, 250, 'cat6'),
-      node('switch', 390, 250, 'Main switch', { w: 140, pos: 'top' }),
-      elbow(330, 264, 110, 360), node('server', 92, 392, ['Servers'], { dy: 42 }), node('server', 140, 392, '', {}),
-      elbow(370, 264, 255, 360), node('pc', 230, 392, ''), node('pc', 285, 392, ''), t(257, 440, 'Staff PCs', { size: 12.5 }),
-      elbow(410, 264, 400, 360), node('door', 400, 396, ['Electronic door', 'control system'], { dy: 44 }),
-      elbow(440, 264, 530, 330), node('wap', 530, 352, 'Staff WiFi', { pos: 'left', off: 34 }),
-      link(520, 364, 500, 420, 'wifi'), link(540, 364, 560, 420, 'wifi'), node('phone', 498, 438, ''), node('laptop', 568, 440, ''), t(532, 486, 'Staff mobile devices', { size: 11.5, w: 500 }),
-      elbow(460, 264, 670, 330), node('wap', 670, 352, 'Guest WiFi', { pos: 'right', off: 32 }),
-      link(660, 364, 645, 420, 'wifi'), link(680, 364, 700, 420, 'wifi'), node('phone', 642, 438, ''), node('phone', 702, 438, ''), t(672, 486, 'Guest mobile devices', { size: 11.5, w: 500 }),
-      legend(290, 536, ['cat6', 'fibre', 'wifi'])
-    ].join(''), 'Figure 1: BCTAA network diagram (incomplete)')
-  };
-
-  /* ── Pearson SAM, Figure 2: BCTAA office floor plan ── */
-  (function () {
-    const room = (x, y, w, h, label, fill = '#fff', o = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${INK}" stroke-width="2"/>` + lines(x + w / 2, y + h / 2 - ((([].concat(label)).length - 1) * 7) + 4, [].concat(label), { size: o.size || 12, w: 700 });
-    const door = (x, y, vertical) => vertical
-      ? `<rect x="${x - 4}" y="${y}" width="8" height="26" fill="#f59e0b" stroke="${INK}" stroke-width="1"/>`
-      : `<rect x="${x}" y="${y - 4}" width="26" height="8" fill="#f59e0b" stroke="${INK}" stroke-width="1"/>`;
-    const desks = (x, y, cols, rows) => Array.from({ length: cols * rows }, (_, i) => `<rect x="${x + (i % cols) * 34}" y="${y + Math.floor(i / cols) * 30}" width="26" height="20" rx="2" fill="${BLUE}" stroke="${INK}" stroke-width="1"/>`).join('');
-    const seats = (x, y) => [0, 1, 2, 3, 4].map(i => `<circle cx="${x + (i % 3) * 38}" cy="${y + Math.floor(i / 3) * 34}" r="11" fill="${TEAL}" stroke="${INK}" stroke-width="1"/>`).join('');
-    const body = [
-      `<rect x="20" y="20" width="740" height="500" fill="#fff" stroke="${INK}" stroke-width="4"/>`,
-      // public core (lifts, stairs, WCs) — shaded
-      `<rect x="290" y="190" width="200" height="160" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/>`,
-      `<path d="M290 190l200 160M490 190L290 350" stroke="#cbd5e1" stroke-width="1"/>`,
-      room(300, 200, 56, 60, ['Lift'], '#f1f5f9'), room(362, 200, 56, 60, ['Lift'], '#f1f5f9'), room(424, 200, 56, 60, ['Stairs'], '#f1f5f9'),
-      room(300, 280, 70, 60, ['WCs'], '#f1f5f9'), room(410, 280, 70, 60, ['Stairs'], '#f1f5f9'),
-      t(390, 272, 'Public areas', { size: 11, w: 700, fill: '#475569' }),
-      door(372, 190, false), door(372, 350, false), door(290, 260, true), door(490, 260, true),
-      // BCTAA space
-      room(20, 20, 170, 120, ['Server room &', 'internet access', 'point'], ROSE),
-      room(190, 20, 120, 120, ['Office'], '#fff'), room(310, 20, 120, 120, ['Office'], '#fff'), room(430, 20, 120, 120, ['Office'], '#fff'),
-      room(550, 20, 210, 150, ['Conference', 'room 1'], VIOLET),
-      room(550, 370, 210, 150, ['Conference', 'room 2'], VIOLET),
-      room(20, 400, 130, 120, ['Meeting', 'room'], AMBER), room(150, 400, 130, 120, ['Meeting', 'room'], AMBER),
-      t(120, 190, 'Work cubicles', { size: 12.5, w: 700 }), desks(40, 205, 6, 5),
-      t(640, 205, 'Informal seating', { size: 12, w: 700 }), t(640, 220, '& work area', { size: 12, w: 700 }), seats(602, 250),
-      door(100, 140, false), door(240, 140, false), door(360, 140, false), door(480, 140, false), door(630, 170, false), door(630, 370, false), door(70, 400, false), door(200, 400, false),
-      `<g transform="translate(330 458)">${t(95, -20, '19th floor (not to scale)', { size: 11, w: 500, italic: true, fill: '#64748b' })}<rect x="-10" y="-14" width="210" height="44" rx="8" fill="#fff" stroke="#cbd5e1"/><rect x="0" y="-6" width="22" height="8" fill="#f59e0b" stroke="${INK}"/>${t(30, 2, 'Controlled door / door', { anchor: 'start', size: 11.5, w: 500 })}<rect x="0" y="12" width="22" height="12" fill="#e2e8f0" stroke="${INK}"/>${t(30, 22, 'Open to the public', { anchor: 'start', size: 11.5, w: 500 })}</g>`,
-    ].join('');
-    FIG['it2-sam-f2'] = {
-      cap: 'Figure 2: plan of BCTAA’s offices on the 19th floor',
-      alt: 'Plan of BCTAA’s offices on the 19th floor. The lifts, stairwells, WCs and associated areas in the centre are open to the public and are separated from BCTAA’s space by controlled doors. The rest of the floor is a single open space partitioned into a server room and internet access point, three offices, work cubicles, two conference rooms, two meeting rooms and an informal seating and work area.',
-      svg: svg(780, 540, body, 'Figure 2: plan of BCTAA offices')
-    };
-  })();
 
   /* ── RA10 Paper 2: Kestrel Outdoor ── */
   FIG['it2-r02-f1'] = {
@@ -262,6 +204,59 @@
     };
   })();
 
+
+  /* ── RA10 Paper 6: Copperleaf Leisure, one centre (incomplete — learners add the firewall) ──
+     The WAN address uses the RFC 5737 documentation range. */
+  FIG['it2-r06-f1'] = {
+    cap: 'Figure 1: Copperleaf Leisure centre network (incomplete)',
+    alt: 'Incomplete network diagram for one Copperleaf Leisure centre. The internet connects by optical fibre to the centre router (WAN 192.0.2.40). Head office, which hosts the booking website and member database, is reached over the internet. Inside the centre, the main switch connects by CAT6 to: two reception PCs; the centre server (member and booking records); the turnstile controller with its card readers; a staff wireless access point used by staff tablets; and a public Wi-Fi access point used by members’ and visitors’ phones. The router is not connected to the main switch: the device and connections between them are missing.',
+    svg: svg(780, 600, [
+      zone(20, 20, 220, 110, 'Head office'), node('server', 80, 86, ''), small(150, 80, ['Booking website', '& member database'], { anchor: 'start' }),
+      link(240, 74, 304, 64, 'net'),
+      node('cloud', 390, 62, '', { w: 180 }), t(390, 66, 'Internet', { size: 14, w: 700 }),
+      link(390, 96, 390, 152, 'fibre'),
+      node('router', 390, 168, '', {}), lines(432, 166, ['Router'], { anchor: 'start', size: 12.5 }), small(432, 182, ['WAN 192.0.2.40'], { anchor: 'start' }),
+      zone(20, 280, 740, 280, 'Centre LAN', '#f8fafc', true),
+      node('switch', 390, 330, '', { w: 170 }), t(486, 335, 'Main switch', { anchor: 'start', size: 12.5 }),
+      link(320, 344, 95, 410, 'cat6'), node('pc', 70, 430, ''), node('pc', 122, 430, ''), small(96, 468, ['Reception PCs']),
+      link(350, 344, 235, 410, 'cat6'), node('server', 235, 436, ''), small(235, 482, ['Centre server', 'members & bookings']),
+      link(380, 344, 375, 410, 'cat6'), node('door', 375, 436, ''), small(375, 482, ['Turnstile controller', '+ card readers']),
+      link(420, 344, 520, 404, 'cat6'), node('wap', 520, 424, ''), small(548, 408, ['Staff Wi-Fi'], { anchor: 'start' }),
+      link(506, 444, 492, 492, 'wifi'), link(534, 444, 548, 492, 'wifi'), node('phone', 490, 512, ''), node('phone', 550, 512, ''), small(520, 546, ['Staff tablets']),
+      link(460, 344, 680, 404, 'cat6'), node('wap', 680, 424, ''), small(708, 408, ['Public', 'Wi-Fi'], { anchor: 'start' }),
+      link(666, 444, 652, 492, 'wifi'), link(694, 444, 708, 492, 'wifi'), node('phone', 650, 512, ''), node('phone', 710, 512, ''), small(680, 546, ['Members & visitors']),
+      legend(150, 584, ['cat6', 'fibre', 'wifi', 'net'])
+    ].join(''), 'Figure 1: Copperleaf Leisure centre network (incomplete)')
+  };
+
+  /* ── RA10 Paper 7: Fenwick Freight, two depots (incomplete — learners add the yard access point) ── */
+  const lorry = (x, y) => `<g transform="translate(${x - 30} ${y - 16})"><rect x="0" y="4" width="40" height="22" rx="2" fill="${SOFT}" stroke="${INK}" stroke-width="1.5"/><path d="M40 10h12l8 8v8H40z" fill="${BLUE}" stroke="${INK}" stroke-width="1.5"/><circle cx="12" cy="29" r="4" fill="#fff" stroke="${INK}" stroke-width="1.5"/><circle cx="50" cy="29" r="4" fill="#fff" stroke="${INK}" stroke-width="1.5"/></g>`;
+  FIG['it2-r07-f1'] = {
+    cap: 'Figure 1: Fenwick Freight depots (incomplete)',
+    alt: 'Incomplete network diagram for Fenwick Freight. Lorries on the road send GPS locations over mobile data to the internet, and customers use the website over the internet. Depot A: the internet connects by optical fibre to a router, then a firewall, then switch A, which connects by CAT6 to the website and tracking server, the dispatch file server and office PCs. Depot B, 600 metres away, has switch B connected to switch A by an optical fibre link; switch B connects office PCs and a NAS backup drive. In the Depot A yard, drivers’ tablets are shown with no connection: the wireless access point and its connection to the network are missing.',
+    svg: svg(780, 640, [
+      zone(20, 20, 210, 110, 'Lorries on the road'), lorry(80, 80), lorry(160, 92), small(125, 122, ['GPS trackers · mobile data']),
+      link(230, 72, 304, 64, 'net'),
+      node('cloud', 390, 62, '', { w: 180 }), t(390, 66, 'Internet', { size: 14, w: 700 }),
+      link(476, 64, 550, 72, 'net'),
+      zone(550, 20, 210, 110, 'Customers', '#f8fafc', true), node('laptop', 610, 84, ''), node('pc', 690, 86, ''), small(650, 122, ['website: track & pay']),
+      zone(20, 160, 430, 430, 'Depot A', '#f8fafc'),
+      link(360, 96, 130, 196, 'fibre'), node('router', 110, 212, '', {}), t(152, 216, 'Router', { anchor: 'start', size: 12.5 }),
+      link(110, 230, 110, 262, 'cat6'), node('firewall', 110, 280, '', {}), t(150, 284, 'Firewall', { anchor: 'start', size: 12.5 }),
+      link(110, 298, 170, 336, 'cat6'), node('switch', 220, 350, '', { w: 130 }), t(220, 330, 'Switch A', { size: 12.5 }),
+      link(175, 364, 80, 430, 'cat6'), node('server', 80, 456, ''), small(80, 502, ['Website &', 'tracking server']),
+      link(210, 364, 200, 430, 'cat6'), node('server', 200, 456, ''), small(200, 502, ['Dispatch', 'file server']),
+      link(250, 364, 330, 430, 'cat6'), node('pc', 310, 450, ''), node('pc', 362, 450, ''), small(336, 488, ['Office PCs']),
+      zone(470, 160, 290, 190, 'Depot A yard', '#fffbeb', true),
+      node('phone', 560, 270, ''), node('phone', 620, 270, ''), node('phone', 680, 270, ''), small(620, 312, ['Drivers’ tablets']),
+      zone(470, 380, 290, 210, 'Depot B (600 m away)', '#f8fafc', true),
+      link(285, 350, 560, 430, 'fibre'), small(410, 380, ['fibre link'], { fill: '#c2410c' }),
+      node('switch', 610, 440, '', { w: 120 }), t(610, 420, 'Switch B', { size: 12.5 }),
+      link(580, 454, 540, 510, 'cat6'), node('pc', 530, 528, ''), small(530, 566, ['Office PCs']),
+      link(640, 454, 690, 510, 'cat6'), node('server', 690, 532, ''), small(690, 576, ['NAS backup']),
+      legend(150, 622, ['cat6', 'fibre', 'wifi', 'net'])
+    ].join(''), 'Figure 1: Fenwick Freight depots (incomplete)')
+  };
 
   window.BIZ_FIGURES = Object.assign(window.BIZ_FIGURES || {}, FIG);
 })();

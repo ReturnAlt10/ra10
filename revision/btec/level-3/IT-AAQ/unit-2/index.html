@@ -266,8 +266,8 @@ if (window.self !== window.top) document.documentElement.classList.add('ux-unit'
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
       </span>
       <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
-        <strong style="font-size:15px;">Past Papers &amp; RA10 Papers</strong>
-        <span style="font-size:13px;opacity:.85;">The Pearson sample paper plus 5 RA10 practice papers in the same scenario-based layout. Answer online with the AI Examiner.</span>
+        <strong style="font-size:15px;">RA10 Exam Papers</strong>
+        <span style="font-size:13px;opacity:.85;">7 full RA10 practice papers in the real exam layout, built from the 2026 exam and examiners&rsquo; report. Answer online with the AI Examiner.</span>
       </span>
       <span style="margin-left:auto;font-weight:700;flex-shrink:0;">Open &rsaquo;</span>
     </a>
@@ -607,8 +607,8 @@ if (window.self !== window.top) document.documentElement.classList.add('ux-unit'
   <!-- PAST PAPERS & RA10 PAPERS -->
   <section id="view-pastpapers" class="view">
     <header class="section-head">
-      <h2>Past Papers &amp; RA10 Papers</h2>
-      <p>The Pearson sample assessment for the new Unit 2 plus RA10 practice papers in exactly the same layout: one scenario, four questions, 90 marks, 2 hours 15 minutes. Read each paper like the real exam, answer it online (including drawing diagrams) for AI Examiner feedback, or download it as a PDF.</p>
+      <h2>RA10 Exam Papers</h2>
+      <p>Seven RA10 practice papers in the real exam layout: one scenario, four questions, 90 marks, 2 hours 15 minutes, with the same command words and mark-scheme style as the 2026 exam. Every question is written by RA10. Read each paper like the real exam, answer it online (including drawing diagrams) for AI Examiner feedback, or download it as a PDF.</p>
     </header>
     <div id="papers-host"></div>
   </section>
@@ -715,13 +715,13 @@ if (window.self !== window.top) document.documentElement.classList.add('ux-unit'
 
 <script src="js/data-loader.js?v=20261113"></script>
 <script src="js/spec.js"></script>
-<script src="js/guide.js"></script>
-<script src="js/cfg.js?v=20261108"></script>
-<script src="js/papers-figures.js?v=20261113"></script>
-<script src="js/papers-data.js?v=20261106"></script>
-<script src="js/papers-ra10.js?v=20261113"></script>
-<script src="../../business/shared/biz-papers.js?v=20261115"></script>
-<script src="js/app.js?v=20261113"></script>
+<script src="js/guide.js?v=20261210"></script>
+<script src="js/cfg.js?v=20261210"></script>
+<script src="js/papers-figures.js?v=20261210"></script>
+<script src="js/papers-data.js?v=20261210"></script>
+<script src="js/papers-ra10.js?v=20261210"></script>
+<script src="../../business/shared/biz-papers.js?v=20261210"></script>
+<script src="js/app.js?v=20261210"></script>
 <script>
 const RA10_UNIT_SUBJECT = 'IT';
 const RA10_CREDIT_CHIP_ID = 'unit1-credit-chip';
@@ -890,6 +890,6 @@ document.addEventListener('visibilitychange', function() {
   if (document.visibilityState === 'visible') { window._sidebarCache = null; if (typeof refreshProgressSidebar === 'function') refreshProgressSidebar(true); }
 });
 </script>
-<script src="../../../../shared/unit-ui.js?v=20270112"></script>
+<script src="../../../../shared/unit-ui.js?v=202701121"></script>
 </body>
 </html>

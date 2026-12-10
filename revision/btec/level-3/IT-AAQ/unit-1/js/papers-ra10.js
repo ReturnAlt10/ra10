@@ -1,4 +1,4 @@
-/* BTEC Level 3 IT Unit 1 — Summer 2026 paper (reworded, RA10 mark scheme) and RA10 practice papers.
+/* BTEC Level 3 IT Unit 1 — Summer 2026 RA10 recreation (RA10 mark scheme) and RA10 practice papers.
    Every paper follows the 2025 AAQ layout: 2 hours, 90 marks, four scenario questions, 6/9/12 mark extended answers.
    Extended answers use the level descriptors in window.BIZ_LEVELS (papers-data.js). */
 (function () {
@@ -20,14 +20,14 @@
 
   const papers = [];
 
-  /* ───────────── Summer 2026 (reworded) ───────────── */
+  /* ───────────── Summer 2026 · RA10 recreation ───────────── */
   papers.push(paper({
     id: 'IT1-2605', key: '2026-05', source: 'pearson', spec: 'new', series: 'Summer 2026', date: 'Friday 15 May 2026',
     title: 'Hotel bookings · Travel agency · Financial adviser · Just U Games',
     badge: '2025 spec (AAQ) · latest', badgeTone: 'new',
     notice: 'Some questions in this version are not exactly the same as the paper sat in May 2026: the wording has been changed slightly in places. The topics, marks and structure match the real exam. The mark scheme is written by RA10 in the Pearson style because the official one has not been published yet.',
-    blurb: 'The most recent exam on the current specification. Some questions are reworded.',
-    legal: 'Summer 2026 questions reworded by RA10 for revision. The mark scheme is RA10’s own and is not the official Pearson mark scheme.'
+    blurb: 'RA10 recreation of the most recent exam on the current specification: same topics, marks and structure.',
+    legal: 'Summer 2026 · RA10 recreation, written by RA10 for revision. The mark scheme is RA10’s own and is not the official Pearson mark scheme.'
   }, [
     Q(1, ['A coastal hotel lets guests reserve rooms through its own website.', 'Reception staff check guests in and out using a desktop computer on the front desk.'], [
       ['a(i)', 2, 'Give two input devices the reception staff could use when checking guests in.', L('Award one mark for each correct input device, up to two marks:', '• keyboard (1)', '• mouse / trackpad (1)', '• card reader / chip-and-PIN terminal (1)', '• barcode / QR code scanner (to scan booking confirmations) (1)', '• webcam / camera (1)', '• touchscreen (1)', '• ID / passport scanner (1)', '• key-card encoder (1)', 'Accept any other appropriate input device.')],

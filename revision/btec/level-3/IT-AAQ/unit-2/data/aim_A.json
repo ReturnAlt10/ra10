@@ -1378,5 +1378,314 @@
     "It applies to user accounts, network access and database permissions (1)"
    ]
   }
+ },
+ {
+  "id": "A201",
+  "learning_aim": "A",
+  "topic": "A1.2 External threats — malware",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "A new strain of malware rewrites its own code each time it copies itself to another computer.",
+  "question": "Explain why this makes the malware difficult for anti-virus software to detect.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for an identification and one mark for a linked expansion.",
+   "points": [
+    "Its code / appearance changes with each copy (accept it encrypts itself with a different key) (1)",
+    "so its signature changes and no longer matches the signatures in the anti-virus database (1)"
+   ],
+   "additional_guidance": "This is a polymorphic (or metamorphic) virus. Do not award the second mark for “it is hard to find” without the link to signatures."
+  }
+ },
+ {
+  "id": "A202",
+  "learning_aim": "A",
+  "topic": "A4.1 Software and hardware security — antivirus",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain how heuristic scanning can detect malware that has never been seen before.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for an identification and one mark for a linked expansion.",
+   "points": [
+    "It examines code / files for suspicious characteristics or behaviour typical of malware (1)",
+    "so it does not need a known signature to flag a new threat (1)"
+   ],
+   "additional_guidance": "Accept behaviour-based detection or sandboxing: runs the file in an isolated environment and watches what it does (1) e.g. encrypting files or contacting a server (1)."
+  }
+ },
+ {
+  "id": "A203",
+  "learning_aim": "A",
+  "topic": "A1.1 Internal threats — accidental/deliberate damage",
+  "command_verb": "Name",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Apart from human error, name two causes of accidental damage to an organisation’s hardware.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each cause, up to two marks.",
+   "points": [
+    "Fire (1)",
+    "Flood / water leak / spilt drink (1)",
+    "Power cut / power surge (1)",
+    "Dropping or knocking hardware (1)",
+    "Overheating (1)"
+   ],
+   "additional_guidance": "Accept “natural disaster” once in place of fire or flood. Do not accept a data leak or hacking: these do not damage hardware and are not accidental damage."
+  }
+ },
+ {
+  "id": "A204",
+  "learning_aim": "A",
+  "topic": "A1.3 Impact of a credible threat",
+  "command_verb": "Name",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "A ransomware attack has encrypted the servers at an online retailer.",
+  "question": "Name two types of operational loss the retailer could suffer.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each type, up to two marks.",
+   "points": [
+    "Loss of service availability e.g. the website / ordering system is down (1)",
+    "Loss of data availability e.g. staff cannot access customer or stock records (1)",
+    "Loss of output / productivity e.g. orders cannot be packed or dispatched (1)",
+    "Staff time diverted to recovery / manual processes (1)"
+   ],
+   "additional_guidance": "Do not accept financial loss (e.g. fines, lost sales income) or reputational loss: they are different types of impact."
+  }
+ },
+ {
+  "id": "A205",
+  "learning_aim": "A",
+  "topic": "A1.3 Impact of a credible threat",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain the difference between operational loss and financial loss following a cyber attack.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each correct description.",
+   "points": [
+    "Operational loss is the loss of the ability to carry out normal activities, e.g. systems, services or data unavailable (1)",
+    "Financial loss is money lost or spent, e.g. fines, lost sales, ransom or recovery costs (1)"
+   ]
+  }
+ },
+ {
+  "id": "A206",
+  "learning_aim": "A",
+  "topic": "A2.1 System vulnerabilities — network",
+  "command_verb": "Name",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Name two tools that can be used to assess the vulnerabilities of a computer network.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each tool, up to two marks.",
+   "points": [
+    "Port scanner (1)",
+    "Network mapper / network discovery tool (1)",
+    "Vulnerability scanner (1)",
+    "Registry checker (1)",
+    "Packet sniffer / protocol analyser (1)"
+   ],
+   "additional_guidance": "Do not accept protection tools such as a firewall, anti-virus software or an IDS: they protect a system rather than assess its vulnerabilities."
+  }
+ },
+ {
+  "id": "A207",
+  "learning_aim": "A",
+  "topic": "A2.1 System vulnerabilities — network",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain how a port scanner helps an organisation reduce its vulnerabilities.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for an identification and one mark for a linked expansion.",
+   "points": [
+    "It shows which ports are open / which services are listening on each device (1)",
+    "so unnecessary open ports can be closed before an attacker uses them to get in (1)"
+   ]
+  }
+ },
+ {
+  "id": "A208",
+  "learning_aim": "A",
+  "topic": "A4.3 WLAN protection",
+  "command_verb": "Explain",
+  "marks": 4,
+  "ao": "AO2",
+  "scenario": "A café offers free public Wi-Fi with no password.",
+  "question": "Explain two attack vectors that could be used against the café’s Wi-Fi network.",
+  "guidance": "(4)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each attack vector and one mark for a linked explanation, up to four marks.",
+   "points": [
+    "Evil twin / rogue access point (1) with the same network name, so customers connect to it and their traffic or logins are captured (1)",
+    "Eavesdropping / packet sniffing (1) because the open network is unencrypted, so data sent without HTTPS can be read (1)",
+    "Deauthentication attack (1) to knock devices off the network, disrupting it or pushing them to a rogue access point (1)",
+    "Man-in-the-middle (1) so traffic between a device and the internet can be read or changed (1)",
+    "Packet injection (1) to insert or corrupt data packets on the network (1)"
+   ],
+   "additional_guidance": "Do not accept DoS / DDoS on its own: it is not credited as a Wi-Fi attack vector."
+  }
+ },
+ {
+  "id": "A209",
+  "learning_aim": "A",
+  "topic": "A4.1 Software and hardware security — physical",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "A company’s server room is protected by a door that opens with a swipe card.",
+  "question": "Explain how tailgating could let an unauthorised person into the server room.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for an identification and one mark for a linked expansion.",
+   "points": [
+    "The person follows an authorised employee through the door before it closes (1)",
+    "so they get in without needing their own swipe card (1)"
+   ],
+   "additional_guidance": "The question is about getting into the room, not about logging in to a computer."
+  }
+ },
+ {
+  "id": "A210",
+  "learning_aim": "A",
+  "topic": "A4.1 Software and hardware security — authentication",
+  "command_verb": "Describe",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Describe how an authenticator app provides a second factor when a user logs in.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each point in a linked description, up to two marks.",
+   "points": [
+    "The app on the user’s phone generates a one-time code that changes every 30 seconds or so (1)",
+    "which the user must enter after their password, proving they have the phone (something you have) (1)"
+   ],
+   "additional_guidance": "Accept a push notification that the user must approve on their phone."
+  }
+ },
+ {
+  "id": "A211",
+  "learning_aim": "A",
+  "topic": "A3.1 Current legislation",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "An employee uses a colleague’s password, without permission, to read the colleague’s emails.",
+  "question": "Explain which law the employee has broken.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for the law and one mark for a linked explanation.",
+   "points": [
+    "The Computer Misuse Act 1990 (1)",
+    "because they gained unauthorised access to computer material, which is an offence under the Act (1)"
+   ],
+   "additional_guidance": "Naming the law without saying why it applies scores one mark only."
+  }
+ },
+ {
+  "id": "A212",
+  "learning_aim": "A",
+  "topic": "A1.1 Internal threats — accidental/deliberate damage",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain one way that poor staff training can lead to accidental data loss.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for an identification and one mark for a linked expansion.",
+   "points": [
+    "Staff do not know the correct procedures, e.g. for saving or backing up work (1) so files are overwritten or deleted without a copy (1)",
+    "Staff do not recognise a phishing email (1) so they open an attachment that installs ransomware and data is encrypted / lost (1)"
+   ]
+  }
+ },
+ {
+  "id": "A213",
+  "learning_aim": "A",
+  "topic": "A1.2 External threats — malware",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain one way adware can reduce staff productivity.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for an identification and one mark for a linked expansion.",
+   "points": [
+    "Pop-up adverts cover the screen / distract the user (1) so tasks take longer to complete (1)",
+    "It uses system resources (1) so the computer runs more slowly (1)"
+   ]
+  }
+ },
+ {
+  "id": "A214",
+  "learning_aim": "A",
+  "topic": "A1.2 External threats — social engineering",
+  "command_verb": "Evaluate",
+  "marks": 9,
+  "ao": "AO2/AO3",
+  "scenario": "A chain of dental practices has a receptionist and a practice manager at each site. Staff regularly receive emails and phone calls from patients and suppliers.",
+  "question": "Evaluate the threat to the dental practices from social engineering.",
+  "guidance": "(9)",
+  "type": "extended_levels",
+  "mark_scheme": {
+   "instruction": "Levels-based mark scheme: best fit, judged on application to the context, analysis, balance and a supported conclusion.",
+   "indicative_content": [
+    "Phishing emails could carry malware or fake invoices; mass phishing is often generic and easier to spot",
+    "Spear phishing / pretexting: attackers research staff and pose as a supplier or head office, which is much harder to spot",
+    "Vishing: phone calls asking reception to “confirm” patient details or reset a password",
+    "Impact: patient data is special category health data, so a breach means ICO reporting, possible fines and loss of trust",
+    "Reception staff are busy and helpful, which attackers exploit; urgency is a common pressure tactic",
+    "Likelihood reduced by staff training, call-back procedures for payment changes, email filtering and MFA",
+    "Conclusion: a high threat because it targets people rather than technology; training and procedures matter more than software here"
+   ],
+   "level_descriptors": [
+    {
+     "level": 1,
+     "marks": "1–3",
+     "descriptor": "Basic knowledge, only partly applied to the context; may look at one side only. Points are listed rather than broken down. Any conclusion is superficial or unsupported."
+    },
+    {
+     "level": 2,
+     "marks": "4–6",
+     "descriptor": "Good, relevant knowledge applied to the context, covering both sides. Points are broken down and developed. The conclusion is partly supported by the points made."
+    },
+    {
+     "level": 3,
+     "marks": "7–9",
+     "descriptor": "Thorough knowledge applied to the context throughout, with both sides balanced. Points are fully developed and weighed against each other. The conclusion is well supported."
+    }
+   ],
+   "additional_guidance": "The indicative content is not a checklist: credit any relevant, accurate point applied to the scenario. An answer with no conclusion cannot reach Level 3."
+  }
  }
 ]

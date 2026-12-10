@@ -325,5 +325,130 @@
    ],
    "additional_guidance": "Award 1 mark each, up to 3."
   }
+ },
+ {
+  "id": "C201",
+  "learning_aim": "C",
+  "topic": "C1.4 Data protection policy",
+  "command_verb": "Explain",
+  "marks": 4,
+  "ao": "AO2",
+  "scenario": "A school is replacing the hard disk drives in its old file server.",
+  "question": "Explain two methods the school could use to securely dispose of the old drives.",
+  "guidance": "(4)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each method and one mark for a linked explanation, up to four marks.",
+   "points": [
+    "Data wiping (1) by overwriting the whole drive several times with random data, so the original data cannot be recovered (1)",
+    "Degaussing (1) using a strong magnetic field to destroy the magnetic patterns that store the data (1)",
+    "Physical destruction (1) by shredding, crushing or drilling the drive / platters so it cannot be read (1)",
+    "Using a certified disposal company (1) that destroys the drives and provides a certificate of destruction (1)"
+   ],
+   "additional_guidance": "Do not accept deleting files, emptying the recycle bin, a quick format or making a backup: the data can still be recovered. Degaussing does not work on SSDs."
+  }
+ },
+ {
+  "id": "C202",
+  "learning_aim": "C",
+  "topic": "C1.1 Internal policies — password procedures",
+  "command_verb": "Explain",
+  "marks": 4,
+  "ao": "AO2",
+  "scenario": "",
+  "question": "Explain two rules that should be included in an organisation’s password policy.",
+  "guidance": "(4)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each rule and one mark for a linked explanation, up to four marks.",
+   "points": [
+    "Minimum length and a mix of character types (1) so passwords are harder to guess or brute-force (1)",
+    "Block common / previously breached passwords (1) so easily guessed passwords cannot be used (1)",
+    "Account lockout after several failed attempts (1) to stop repeated guessing (1)",
+    "Do not reuse passwords / use different passwords for different systems (1) so one stolen password does not unlock everything (1)",
+    "Do not include personal details such as names or birthdays (1) because these can be found on social media (1)"
+   ],
+   "additional_guidance": "Accept regular expiry if justified, e.g. limits how long a stolen password is useful."
+  }
+ },
+ {
+  "id": "C203",
+  "learning_aim": "C",
+  "topic": "C1.1 Internal policies — staff responsibilities",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain why office computers should lock automatically after a period of inactivity.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each point in a linked explanation, up to two marks.",
+   "points": [
+    "The screen locks when the computer is left unattended (1)",
+    "so nobody else can use it / see data while the user is away (1)"
+   ]
+  }
+ },
+ {
+  "id": "C204",
+  "learning_aim": "C",
+  "topic": "C1.5 Incident response policy",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain why an incident response policy should name a legal contact.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each point, up to two marks.",
+   "points": [
+    "The legal contact advises on legal duties, e.g. reporting a personal data breach to the ICO within 72 hours where required (1)",
+    "and handles liability, contracts and communication with the authorities / police (1)"
+   ]
+  }
+ },
+ {
+  "id": "C205",
+  "learning_aim": "C",
+  "topic": "C1.6 Disaster recovery policy",
+  "command_verb": "Evaluate",
+  "marks": 9,
+  "ao": "AO2/AO3",
+  "scenario": "A small accountancy firm keeps all client files on one server in its office. Backups are made weekly to an external drive kept next to the server.",
+  "question": "Evaluate the effectiveness of the firm’s current backup arrangements.",
+  "guidance": "(9)",
+  "type": "extended_levels",
+  "mark_scheme": {
+   "instruction": "Levels-based mark scheme: best fit, judged on application to the context, analysis, balance and a supported conclusion.",
+   "indicative_content": [
+    "Weekly backups mean up to a week of client work could be lost",
+    "Backup drive next to the server: fire, flood or theft would destroy both; ransomware could encrypt a connected drive too",
+    "Some protection is better than none: a failed server disk could be recovered from",
+    "No mention of testing restores, encryption of the backup or who is responsible",
+    "Client financial data is personal data: losing it has legal and reputational impact",
+    "Improvements: daily or incremental backups, an off-site or cloud copy, an offline copy, encryption, regular restore tests",
+    "Conclusion: only partly effective, because it protects against hardware failure but not against disasters, theft or ransomware"
+   ],
+   "level_descriptors": [
+    {
+     "level": 1,
+     "marks": "1–3",
+     "descriptor": "Basic knowledge, only partly applied to the context; may look at one side only. Points are listed rather than broken down. Any conclusion is superficial or unsupported."
+    },
+    {
+     "level": 2,
+     "marks": "4–6",
+     "descriptor": "Good, relevant knowledge applied to the context, covering both sides. Points are broken down and developed. The conclusion is partly supported by the points made."
+    },
+    {
+     "level": 3,
+     "marks": "7–9",
+     "descriptor": "Thorough knowledge applied to the context throughout, with both sides balanced. Points are fully developed and weighed against each other. The conclusion is well supported."
+    }
+   ],
+   "additional_guidance": "The indicative content is not a checklist: credit any relevant, accurate point applied to the scenario. An answer with no conclusion cannot reach Level 3."
+  }
  }
 ]

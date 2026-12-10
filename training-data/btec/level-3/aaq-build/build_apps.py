@@ -23,7 +23,7 @@ import build_units as BU  # noqa: E402  (the Business generator)
 ORIG_CSS, ORIG_SCRIPTS = BU.CSS_LINKS, BU.SCRIPTS
 
 OUT = os.path.join(REPO, 'revision', 'btec', 'level-3')
-V = '20261208'
+V = '20261210'
 
 SUBJECTS = {
     'computing-aaq': dict(name='Computing', short='Computing', pdf='BTEC-Computing',
@@ -38,6 +38,12 @@ SUBJECTS = {
                                        pal=('#0d9488', '#CCFBF1', '#115E59', '#042F2E', '#99F6E4', ('#042f2e', '#0d9488', '#2dd4bf'))),
     'medical-science-aaq': dict(name='Medical Science', short='Medical Science', pdf='BTEC-Medical-Science',
                                 pal=('#dc2626', '#FEE2E2', '#991B1B', '#450A0A', '#FECACA', ('#450a0a', '#dc2626', '#f87171'))),
+    # no_pearson: the Pearson sample paper is NOT published (copyright). Its total/time still set the RA10 paper format.
+    # extra_js: subject-level scripts loaded before the paper data (shared science figures for guides + papers).
+    # units: only these units are built and registered (Units 4-6 are coursework, not built yet).
+    'applied-science-aaq': dict(name='Applied Science', short='Applied Science', pdf='BTEC-Applied-Science',
+                                pal=('#16a34a', '#DCFCE7', '#166534', '#052E16', '#BBF7D0', ('#052e16', '#16a34a', '#4ade80')),
+                                no_pearson=True, extra_js=['../shared/sci-draw.js'], units=[1, 2, 3]),
 }
 
 # AAQ generic levels-based descriptors (the wording Pearson uses across AAQ papers). Extra tariffs are scaled.
@@ -181,6 +187,16 @@ def unit_meta(slug, u, sam):
         guide_p='Every aim with diagrams, worked examples and the exam advice that decides the top marks.' if exam else
                 'Every aim with diagrams, examples and how each topic feeds into your assignment.',
         calc=False)
+    if exam and S.get('no_pearson'):
+        m.update(
+            lede=('The full Unit %d exam: six RA10 practice papers in the exact exam layout (%s, %d marks) with mark schemes, '
+                  'an AI Examiner that marks every answer against the mark scheme and levels, and a complete visual revision guide to aims %s.')
+                 % (n, time, total, aim_range(aims)),
+            papers_card=('Six RA10 practice papers, each %s and %d marks like the real exam. '
+                         'Answer online, reveal the mark scheme, self-mark or let the AI Examiner mark each question.') % (time, total),
+            papers_card2='RA10 exam papers with a %s timer, the full mark scheme and AI Examiner marking.' % time,
+            papers_sub=('Six RA10 practice papers for Unit %d %s, written in the same layout, timing and question styles as the real exam. '
+                        'Read each paper like the real exam, answer it online for AI Examiner feedback, or download it as a PDF.') % (n, u['title']))
     return m, exam
 
 
@@ -198,6 +214,17 @@ def post(s, S, n):
     s = s.replace('-bus-credit-chip', '-aaq-credit-chip')
     return s
 
+
+PRACTICE_SUMMARY_CSS = '''/* Practice session summary (dark-mode aware) */
+.practice-summary{border:1px solid var(--line,#e2e5df);border-radius:14px;padding:22px;background:var(--surface,#fff);color:var(--ink,#14201e);text-align:center}
+.practice-summary h3{margin:0 0 6px;color:var(--ink,#14201e)}
+.practice-summary .practice-summary-xp{margin:10px 0 16px;font-weight:700;color:var(--ink,#14201e)}
+.practice-summary .practice-summary-note{margin:0 0 16px;font-size:.9rem;color:#b45309!important}
+[data-theme="dark"] .practice-summary{border-color:var(--line,#2a3732);background:var(--surface,#18201d);color:var(--ink,#edf4f0)}
+[data-theme="dark"] .practice-summary h3{color:var(--ink,#edf4f0)}
+[data-theme="dark"] .practice-summary .practice-summary-xp{color:var(--ink,#edf4f0)}
+[data-theme="dark"] .practice-summary .practice-summary-note{color:#fbbf24!important}
+'''
 
 ASSIGN_VIEW = '''  <!-- ASSIGNMENT GUIDE (internally assessed unit) -->
   <section id="view-assignment" class="view">
@@ -228,9 +255,13 @@ def build_unit(slug, u):
     if not exam:
         scripts = scripts.replace('<script src="js/app.js?v=%s"></script>' % V, '<script src="js/app.js?v=%s"></script>\n<script src="../../shared-aaq/aaq-assignment.js?v=%s"></script>' % (V, V))
     scripts = scripts.replace('<script src="js/cfg.js', '<script src="/refresh/ra10-units.js?v=20270112"></script>\n<script src="js/cfg.js')
+    for x in S.get('extra_js', []):
+        scripts = scripts.replace('<script src="js/papers-data.js', '<script src="%s?v=%s"></script>\n<script src="js/papers-data.js' % (x, V), 1)
     BU.SCRIPTS = scripts.replace('{calc}', '{calc}')
     app = post(BU.build_app(n, m), S, n)
     css = BU.build_css(n, m)
+    if 'Practice session summary (dark-mode aware)' not in css:
+        css = css.rstrip('\n') + '\n' + PRACTICE_SUMMARY_CSS   # was patched into the built units by hand (baea7ae); keep it on rebuild
     if not exam:
         css += '\n' + rd(os.path.join(OUT, 'shared-aaq', 'aaq-assignment.css'))
     idx = post(BU.build_index(n, m), S, n)
@@ -250,10 +281,12 @@ def build_unit(slug, u):
     loader = post(BU.build_loader(n, m), S, n).replace('Business', S['short'])
     wr(os.path.join(base, 'js', 'app.js'), app)
     wr(os.path.join(base, 'css', 'style.css'), css)
+    if exam and S.get('no_pearson'):
+        idx = no_pearson_index(idx)
     wr(os.path.join(base, 'index.html'), idx)
     wr(os.path.join(base, 'js', 'data-loader.js'), loader)
     wr(os.path.join(base, 'js', 'cfg.js'), cfg_js(slug, u, sam, exam))
-    wr(os.path.join(base, 'js', 'papers-data.js'), papers_js(slug, u, sam))
+    wr(os.path.join(base, 'js', 'papers-data.js'), papers_js(slug, u, None if S.get('no_pearson') else sam))
     if not exam:
         wr(os.path.join(base, 'js', 'assignment-data.js'), '/* Generated by aaq-build/build_apps.py from the specification. */\nwindow.AAQ_ASSIGN = ' +
            json.dumps({'unit': n, 'title': u['title'], 'aims': [{'aim': a['aim'], 'title': a['title']} for a in u['aims']],
@@ -334,6 +367,18 @@ def cfg_js(slug, u, sam, exam):
                   'Exam layout: %s, %d marks. Questions build from short state/give/explain parts to extended discuss, assess and evaluate answers.' % ((sam or {}).get('meta', {}).get('time', ''), total)],
         'legal': 'Sample assessment text © Pearson Education Ltd, reformatted by RA10 for revision. RA10 practice papers and mark schemes are RA10’s own. Diagrams in the original papers are described in text.',
     }
+    if S.get('no_pearson'):
+        cfg['specGroups'] = {'ra10': {'t': 'RA10 practice papers', 'd': 'Same layout, timing, marks and question styles as the real exam, written by RA10 to cover the whole specification.'}}
+        cfg['howto'] = ['Work through the RA10 papers in order: together they cover the whole specification.',
+                        'Switch to “Answer online”. Write full answers, then reveal the mark scheme, self-mark or use the AI Examiner.',
+                        'Exam layout: %s, %d marks. Each paper builds from short state/give/which parts and calculations to explain and 6-mark discuss answers.' % ((sam or {}).get('meta', {}).get('time', ''), total)]
+        cfg['legal'] = 'RA10 practice papers: questions, figures and mark schemes written by RA10 in the style of the BTEC exam. Not Pearson material.'
+    if exam and slug == 'applied-science-aaq':
+        sheet = {2: 'A periodic table is provided with the real exam. Relative atomic masses you need are given in each question.',
+                 3: 'A formulae sheet is provided with the real exam. Use g = 9.81 N kg⁻¹.'}.get(u['n'])
+        if sheet:
+            cfg['instructions'][1][1].append(sheet)
+        cfg['instructions'][0][1].insert(0, 'You must have a calculator and a ruler.')
     return ('/* BTEC %s (AAQ) Unit %d — %s: configuration for the shared paper viewer (generated by aaq-build/build_apps.py). */\n'
             '(function () {\n  \'use strict\';\n  const KW = %s;\n  const TOPICS = %s;\n'
             '  const score = (text, words) => { const t = String(text || \'\').toLowerCase(); let s = 0; words.forEach(w => { if (t.indexOf(w) >= 0) s++; }); return s; };\n'
@@ -349,6 +394,8 @@ def cfg_js(slug, u, sam, exam):
 def papers_js(slug, u, sam):
     lv = {str(k): levels_for(k) for k in (6, 8, 9, 10, 12, 15, 16, 18, 20)}
     head = '/* BTEC AAQ Unit %d — Pearson sample assessment (generated by aaq-build/build_apps.py; do not edit by hand).\n   Question and mark-scheme text © Pearson Education Ltd, reformatted by RA10 for revision. */\n' % u['n']
+    if not sam:
+        head = '/* BTEC AAQ Unit %d — levels-based marking descriptors only (generated by aaq-build/build_apps.py; do not edit by hand).\n   No exam-board questions are published for this unit; the papers are RA10 practice papers (papers-ra10.js). */\n' % u['n']
     s = head + 'window.BIZ_LEVELS = ' + json.dumps(lv, ensure_ascii=False) + ';\n'
     if not sam:
         return s + 'window.BIZ_PAPERS = window.BIZ_PAPERS || [];\n'
@@ -383,6 +430,18 @@ def papers_js(slug, u, sam):
     return s + 'window.BIZ_PAPERS = (window.BIZ_PAPERS || []).concat([' + json.dumps(paper, ensure_ascii=False) + ']);\n'
 
 
+def no_pearson_index(idx):
+    """Exam units of a no_pearson subject: no wording may promise Pearson papers."""
+    idx = idx.replace('<h4>Pearson past papers</h4>', '<h4>RA10 exam papers</h4>')
+    idx = idx.replace('Read, answer and mark real Pearson papers', 'Read, answer and mark RA10 exam papers in the real exam layout')
+    idx = idx.replace('<h3>Past papers</h3>', '<h3>Exam papers</h3>')
+    idx = idx.replace('>Open past papers</button>', '>Open exam papers</button>')
+    idx = idx.replace('<h2>Past Papers &amp; RA10 Papers</h2>', '<h2>RA10 Exam Papers</h2>')
+    # the shared library opens on the (empty) Pearson tab by default: start on RA10 and hide the one-tab switcher
+    idx = idx.replace('<div id="papers-host"></div>', '<div id="papers-host" data-filter="ra10"></div>\n    <style>#papers-host .pp-seg{display:none}</style>')
+    return idx
+
+
 def main(args):
     slugs = [a for a in args if not a.isdigit()] or list(SUBJECTS)
     nums = [int(a) for a in args if a.isdigit()]
@@ -390,6 +449,8 @@ def main(args):
         units = json.load(io.open(os.path.join(HERE, 'out', slug + '.spec.json'), encoding='utf-8'))
         for u in units:
             if nums and u['n'] not in nums:
+                continue
+            if SUBJECTS[slug].get('units') and u['n'] not in SUBJECTS[slug]['units']:
                 continue
             exam = build_unit(slug, u)
             print('built %-34s unit %d (%s)' % (slug, u['n'], 'exam' if exam else 'assignment'))

@@ -856,6 +856,24 @@
     });
     wrap.appendChild(t); return wrap;
   }
+  // Paper questions reused in practice / browse / mocks carry their figures as text ("[Figure 5: Network …: alt]")
+  // so the AI Examiner can read them. Where the unit has the figure (window.BIZ_FIGURES), draw it instead.
+  function figForLine(line) {
+    const figs = window.BIZ_FIGURES;
+    if (!figs || line.charAt(0) !== '[') return null;
+    for (const id in figs) {
+      const f = figs[id];
+      if (!f || !f.cap || !f.svg || line.indexOf('[' + f.cap + ': ') !== 0) continue;
+      const fig = document.createElement('figure'); fig.className = 'pp-fig ux-fig';
+      fig.innerHTML = f.svg;   // trusted: the unit's own data file
+      const svg = fig.querySelector('svg');
+      if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', f.alt || f.cap); }
+      const cap = document.createElement('figcaption'); cap.textContent = f.cap; fig.appendChild(cap);
+      return fig;
+    }
+    return null;
+  }
+  const hasFigLine = (text) => !!window.BIZ_FIGURES && /(^|\n)\s*\[[^\]\n]*Figure\s*\d/i.test(text);
   function textBlocks(text) {
     // inline bullets ("Your report should include: • a • b") become lines first
     const lines = [];
@@ -866,8 +884,10 @@
       else lines.push(l);
     });
     const frag = document.createDocumentFragment();
-    let i = 0, blocks = 0;
+    let i = 0, blocks = 0, figs = 0;
     while (i < lines.length) {
+      const fig = figForLine(lines[i]);
+      if (fig) { frag.appendChild(fig); i++; blocks++; figs++; continue; }
       if (isPipeRow(lines[i])) {
         const rows = []; while (i < lines.length && isPipeRow(lines[i])) rows.push(lines[i++]);
         if (rows.length >= 2) { frag.appendChild(rowsTable(rows)); blocks++; continue; }
@@ -880,7 +900,7 @@
       }
       const d = document.createElement('div'); d.className = 'ux-line'; d.textContent = lines[i++]; frag.appendChild(d); blocks++;
     }
-    return { frag, blocks };
+    return { frag, blocks, figs };
   }
   function formatRich(el) {
     if (el.dataset.uxFmt || !el.textContent.trim()) return;
@@ -891,9 +911,10 @@
     // plain text, optionally followed by the "(n)" marks bracket
     if (textNodes.length !== 1 || others.some(n => !n.classList.contains('marks-bracket'))) return;
     const text = textNodes[0].nodeValue || '';
-    if (!/\n/.test(text) && !/\s•\s.*\s•\s/.test(text) && !/ \| .* \| /.test(text)) return;
-    const { frag, blocks } = textBlocks(text);
-    if (blocks < 2) return;
+    const figText = hasFigLine(text);
+    if (!figText && !/\n/.test(text) && !/\s•\s.*\s•\s/.test(text) && !/ \| .* \| /.test(text)) return;
+    const { frag, blocks, figs } = textBlocks(text);
+    if (blocks < 2 && !figs) return;
     const box = document.createElement('div'); box.className = 'ux-rich'; box.appendChild(frag);
     const bracket = others[0];
     if (bracket && box.lastChild && box.lastChild.className === 'ux-line') box.lastChild.appendChild(bracket);

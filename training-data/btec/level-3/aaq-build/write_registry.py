@@ -25,6 +25,9 @@ REGISTRY = {
                                        keywords=['health and social care', 'hsc', 'health', 'social care', 'care']),
     'medical-science-aaq': dict(name='Medical Science', short='Medical Science', color='#dc2626',
                                 keywords=['medical science', 'biomedical', 'biology', 'medicine', 'human physiology']),
+    # units: only the units that are built (Units 4-6 are coursework, not built yet) – keep in step with build_apps.py
+    'applied-science-aaq': dict(name='Applied Science', short='Applied Science', color='#16a34a', units=[1, 2, 3],
+                                keywords=['applied science', 'science', 'biology', 'chemistry', 'physics', 'btec applied science', 'btec science']),
 }
 # per-unit accent so units of one subject are easy to tell apart (unit 1 uses the subject colour)
 SHADES = ['', '#7c3aed', '#0891b2', '#16a34a', '#ea580c', '#9333ea', '#0f766e']
@@ -36,6 +39,8 @@ def rows():
         S = REGISTRY[slug]
         for u in sorted(json.load(io.open(os.path.join(HERE, 'out', slug + '.spec.json'), encoding='utf-8')), key=lambda x: x['n']):
             n = u['n']
+            if S.get('units') and n not in S['units']:
+                continue
             exam = u['type'].lower().startswith('external')
             color = S['color'] if n == 1 else (SHADES[(n - 1) % len(SHADES)] or S['color'])
             out.append('    ' + json.dumps({

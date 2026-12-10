@@ -519,5 +519,175 @@
     "Mitigations: strong authentication, encryption, and clear contracts around data handling (1)"
    ]
   }
+ },
+ {
+  "id": "B201",
+  "learning_aim": "B",
+  "topic": "B2.1 Hardware components — connectivity devices",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "A company’s network needs to exchange data with a partner network that uses a different protocol.",
+  "question": "Explain why a gateway is needed to connect the two networks.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for the function and one mark for a linked expansion.",
+   "points": [
+    "A gateway connects networks that use different protocols / address spaces (1)",
+    "by converting / translating data between the protocols so devices on each network can communicate (1)"
+   ],
+   "additional_guidance": "“It connects two networks” alone scores one mark at most: the second mark needs the protocol translation."
+  }
+ },
+ {
+  "id": "B202",
+  "learning_aim": "B",
+  "topic": "B3.1 TCP/IP — NAT and addressing",
+  "command_verb": "Explain",
+  "marks": 4,
+  "ao": "AO2",
+  "scenario": "",
+  "question": "Explain the purpose of the header and the payload in a data packet.",
+  "guidance": "(4)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each part identified and one mark for a linked explanation, up to four marks.",
+   "points": [
+    "Header (1): holds control information, e.g. source and destination IP addresses and the sequence number, so the packet can be routed and reassembled in order (1)",
+    "Payload (1): the actual data being carried, e.g. part of a file or web page (1)"
+   ],
+   "additional_guidance": "Accept trailer / footer (1): error checking / marks the end of the packet (1), in place of either part."
+  }
+ },
+ {
+  "id": "B203",
+  "learning_aim": "B",
+  "topic": "B3.1 TCP/IP — NAT and addressing",
+  "command_verb": "Name",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Name two items of information held in a packet header.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each item, up to two marks.",
+   "points": [
+    "Source IP address (1)",
+    "Destination IP address (1)",
+    "Sequence / packet number (1)",
+    "Protocol (1)",
+    "Time to live (1)",
+    "Packet length (1)"
+   ],
+   "additional_guidance": "Do not accept the data / payload: it is not part of the header."
+  }
+ },
+ {
+  "id": "B204",
+  "learning_aim": "B",
+  "topic": "B2.1 Hardware components — connection media",
+  "command_verb": "Name",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Name two wireless technologies, other than Wi-Fi, that devices can use to communicate.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each technology, up to two marks.",
+   "points": [
+    "Bluetooth (1)",
+    "NFC / RFID (1)",
+    "Cellular / mobile data, e.g. 4G or 5G (1)",
+    "Infrared (1)",
+    "Li-Fi (1)",
+    "Satellite (1)"
+   ],
+   "additional_guidance": "Do not accept “radio” (too general) or tethering."
+  }
+ },
+ {
+  "id": "B205",
+  "learning_aim": "B",
+  "topic": "B2.1 Hardware components — connectivity devices",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain the function of a router in a small office network.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for the function and one mark for a linked expansion.",
+   "points": [
+    "It connects the office LAN to another network / the internet (1)",
+    "by forwarding packets towards their destination using IP addresses and a routing table (1)"
+   ],
+   "additional_guidance": "Accept: performs NAT (1) so the office’s private addresses share one public address (1)."
+  }
+ },
+ {
+  "id": "B206",
+  "learning_aim": "B",
+  "topic": "B1.1 Network types",
+  "command_verb": "Name",
+  "marks": 1,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Name the type of network that links sites in different towns.",
+  "guidance": "(1)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark.",
+   "points": [
+    "Wide area network / WAN (1)"
+   ],
+   "additional_guidance": "Do not accept LAN, WLAN or VLAN."
+  }
+ },
+ {
+  "id": "B207",
+  "learning_aim": "B",
+  "topic": "B1.4 Modern trends",
+  "command_verb": "Evaluate",
+  "marks": 9,
+  "ao": "AO2/AO3",
+  "scenario": "A recruitment agency with eight offices is considering moving its candidate database, which holds CVs and identity documents, from a server at head office to a cloud service.",
+  "question": "Evaluate the security implications of moving the candidate database to a cloud service.",
+  "guidance": "(9)",
+  "type": "extended_levels",
+  "mark_scheme": {
+   "instruction": "Levels-based mark scheme: best fit, judged on application to the context, analysis, balance and a supported conclusion.",
+   "indicative_content": [
+    "Data leaves the agency’s network and travels over the internet: it must be encrypted in transit",
+    "Reliance on the provider’s security: physical security, patching and staff vetting are out of the agency’s control",
+    "Provider staff may have access to the data; where the data is stored matters for UK GDPR",
+    "Cloud providers often have stronger security, monitoring and resilience than a single head-office server",
+    "Built-in backup and redundancy improve availability and disaster recovery",
+    "Depends on reliable internet: an outage stops every office using the database",
+    "Misconfigured access settings are a common cause of cloud data leaks; MFA and access control are essential",
+    "Conclusion: likely to improve security overall if the provider is checked (due diligence, contract, data location) and the agency configures access properly"
+   ],
+   "level_descriptors": [
+    {
+     "level": 1,
+     "marks": "1–3",
+     "descriptor": "Basic knowledge, only partly applied to the context; may look at one side only. Points are listed rather than broken down. Any conclusion is superficial or unsupported."
+    },
+    {
+     "level": 2,
+     "marks": "4–6",
+     "descriptor": "Good, relevant knowledge applied to the context, covering both sides. Points are broken down and developed. The conclusion is partly supported by the points made."
+    },
+    {
+     "level": 3,
+     "marks": "7–9",
+     "descriptor": "Thorough knowledge applied to the context throughout, with both sides balanced. Points are fully developed and weighed against each other. The conclusion is well supported."
+    }
+   ],
+   "additional_guidance": "The indicative content is not a checklist: credit any relevant, accurate point applied to the scenario. An answer with no conclusion cannot reach Level 3."
+  }
  }
 ]

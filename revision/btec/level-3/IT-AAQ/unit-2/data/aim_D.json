@@ -321,5 +321,297 @@
    ],
    "additional_guidance": "Award 1 mark each, up to 2."
   }
+ },
+ {
+  "id": "D201",
+  "learning_aim": "D",
+  "topic": "D1.1 Forensic collection of evidence — live forensics",
+  "command_verb": "Explain",
+  "marks": 3,
+  "ao": "AO2",
+  "scenario": "A laptop suspected of being used in an attack is still switched on when the investigator arrives.",
+  "question": "Explain why the investigator may carry out a live analysis before switching the laptop off.",
+  "guidance": "(3)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for a reason, one for a linked explanation and one for a further expansion.",
+   "points": [
+    "Data in RAM is volatile (1)",
+    "and is lost as soon as the power is removed (1)",
+    "e.g. running processes, open network connections, logged-in users or encryption keys, which may be the only evidence of the attack (1)"
+   ],
+   "additional_guidance": "Accept: an encrypted drive may only be readable while the laptop is running and unlocked (1) so switching off could make the evidence unreadable (1)."
+  }
+ },
+ {
+  "id": "D202",
+  "learning_aim": "D",
+  "topic": "D1.1 Forensic collection of evidence — live forensics",
+  "command_verb": "Name",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Name two types of evidence that would be lost if a running computer were switched off.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each, up to two marks.",
+   "points": [
+    "Contents of RAM (1)",
+    "Running processes / programs (1)",
+    "Open network connections (1)",
+    "Logged-in users / sessions (1)",
+    "Encryption keys / decrypted data (1)",
+    "Clipboard contents (1)"
+   ]
+  }
+ },
+ {
+  "id": "D203",
+  "learning_aim": "D",
+  "topic": "D1.1 Forensic collection of evidence",
+  "command_verb": "Explain",
+  "marks": 4,
+  "ao": "AO2",
+  "scenario": "A member of staff is suspected of copying customer records from a file server to a USB stick.",
+  "question": "Explain two ways the staff member’s PC could be forensically examined to collect evidence.",
+  "guidance": "(4)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each way and one mark for a linked explanation, up to four marks.",
+   "points": [
+    "Make a forensic image using a write blocker (1) so the examination is done on a copy and the original is unchanged (1)",
+    "Check the USB device history / registry (1) to show when a removable drive was connected (1)",
+    "Check user and system logs (1) to show who logged in and when the records were accessed (1)",
+    "Recover deleted files (1) to find copies of the records the user tried to delete (1)",
+    "Check file and program settings / security-software alerts (1) to see whether anything was changed or flagged (1)"
+   ],
+   "additional_guidance": "Answers must be about examining the digital evidence. Do not credit interviewing the employee or checking CCTV."
+  }
+ },
+ {
+  "id": "D204",
+  "learning_aim": "D",
+  "topic": "D1.1 Forensic collection of evidence",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain why a write blocker is used when making a forensic image of a drive.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for an identification and one mark for a linked expansion.",
+   "points": [
+    "It stops any data being written to the original drive (1)",
+    "so the evidence is not changed and can be relied on / is admissible (1)"
+   ]
+  }
+ },
+ {
+  "id": "D205",
+  "learning_aim": "D",
+  "topic": "D1.1 Forensic collection of evidence",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain why the investigator calculates hash values for the original drive and its forensic image.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each point, up to two marks.",
+   "points": [
+    "A hash is a unique value calculated from the data (1)",
+    "if the two values match, it proves the image is an exact, unchanged copy of the original (1)"
+   ]
+  }
+ },
+ {
+  "id": "D206",
+  "learning_aim": "D",
+  "topic": "D1.1 Forensic collection of evidence",
+  "command_verb": "Explain",
+  "marks": 3,
+  "ao": "AO2",
+  "scenario": "A smartphone is seized during an investigation into a data breach.",
+  "question": "Explain why the smartphone should be placed in a Faraday bag.",
+  "guidance": "(3)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for a reason, one for a linked explanation and one for a further expansion.",
+   "points": [
+    "The bag blocks wireless signals, e.g. mobile, Wi-Fi and Bluetooth (1)",
+    "so the phone cannot be remotely wiped or locked / receive new data (1)",
+    "which keeps the evidence in the state it was seized in, so it stays reliable (1)"
+   ]
+  }
+ },
+ {
+  "id": "D207",
+  "learning_aim": "D",
+  "topic": "D1.1 Forensic collection of evidence — documenting the scene",
+  "command_verb": "Describe",
+  "marks": 4,
+  "ao": "AO2",
+  "scenario": "",
+  "question": "Describe the steps an investigator should take when seizing a laptop that is switched on.",
+  "guidance": "(4)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each step, up to four marks.",
+   "points": [
+    "Photograph / record the scene and what is on the screen (1)",
+    "Decide, following the procedure, whether to carry out a live capture of RAM before powering down (1)",
+    "Isolate the laptop from the network to stop remote changes (1)",
+    "Record and label cables and connected devices (1)",
+    "Package, seal and label the laptop and start a chain of custody record (1)"
+   ]
+  }
+ },
+ {
+  "id": "D208",
+  "learning_aim": "D",
+  "topic": "D2.1 Accurate records — recording findings",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain why an investigator keeps contemporaneous notes.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each point, up to two marks.",
+   "points": [
+    "Notes are written at the time each action is taken (1)",
+    "so there is an accurate, reliable record that can be checked by others or used in court (1)"
+   ]
+  }
+ },
+ {
+  "id": "D209",
+  "learning_aim": "D",
+  "topic": "D2.2 Assessing findings — compromise indicators",
+  "command_verb": "Explain",
+  "marks": 4,
+  "ao": "AO2",
+  "scenario": "",
+  "question": "Explain two indicators of compromise an investigator might find in a server’s logs.",
+  "guidance": "(4)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each indicator and one mark for a linked explanation, up to four marks.",
+   "points": [
+    "Many failed logins followed by a success (1) suggesting a brute-force attack worked (1)",
+    "Logins at unusual times or from unusual locations (1) suggesting stolen credentials are being used (1)",
+    "New administrator accounts (1) created so the attacker can get back in (1)",
+    "Large outbound data transfers (1) suggesting data has been stolen (1)",
+    "Logs cleared or missing (1) suggesting the attacker tried to hide their tracks (1)"
+   ]
+  }
+ },
+ {
+  "id": "D210",
+  "learning_aim": "D",
+  "topic": "D2.3 Writing security reports",
+  "command_verb": "Explain",
+  "marks": 2,
+  "ao": "AO1",
+  "scenario": "",
+  "question": "Explain why a security report should include recommendations for changes to IT policies.",
+  "guidance": "(2)",
+  "type": "short",
+  "mark_scheme": {
+   "instruction": "Award one mark for each point, up to two marks.",
+   "points": [
+    "The report identifies the weakness that allowed the incident (1)",
+    "so policies can be updated to stop the same thing happening again, e.g. requiring MFA for remote access (1)"
+   ]
+  }
+ },
+ {
+  "id": "D211",
+  "learning_aim": "D",
+  "topic": "D1.1 Forensic collection of evidence",
+  "command_verb": "Evaluate",
+  "marks": 9,
+  "ao": "AO2/AO3",
+  "scenario": "A small marketing company thinks an ex-employee took client data before leaving. The company has a two-person IT team and no forensic tools.",
+  "question": "Evaluate whether the company should carry out its own forensic investigation or use an external specialist.",
+  "guidance": "(9)",
+  "type": "extended_levels",
+  "mark_scheme": {
+   "instruction": "Levels-based mark scheme: best fit, judged on application to the context, analysis, balance and a supported conclusion.",
+   "indicative_content": [
+    "In-house: cheaper and faster to start; the IT team knows the systems and users",
+    "But the team lacks forensic tools and training: evidence could be changed, so it may not be admissible",
+    "Possible conflict of interest or bias if colleagues investigate a former colleague",
+    "External specialist: proper procedures, write blockers, hashing, chain of custody, an expert report for court or the police",
+    "But costs more, takes time to arrange and means sharing confidential data with a third party (needs a contract / NDA)",
+    "If the matter could go to court or involve the ICO, reliable evidence is essential",
+    "Conclusion: the company should preserve evidence itself (isolate, do not examine) and use a specialist for the analysis"
+   ],
+   "level_descriptors": [
+    {
+     "level": 1,
+     "marks": "1–3",
+     "descriptor": "Basic knowledge, only partly applied to the context; may look at one side only. Points are listed rather than broken down. Any conclusion is superficial or unsupported."
+    },
+    {
+     "level": 2,
+     "marks": "4–6",
+     "descriptor": "Good, relevant knowledge applied to the context, covering both sides. Points are broken down and developed. The conclusion is partly supported by the points made."
+    },
+    {
+     "level": 3,
+     "marks": "7–9",
+     "descriptor": "Thorough knowledge applied to the context throughout, with both sides balanced. Points are fully developed and weighed against each other. The conclusion is well supported."
+    }
+   ],
+   "additional_guidance": "The indicative content is not a checklist: credit any relevant, accurate point applied to the scenario. An answer with no conclusion cannot reach Level 3."
+  }
+ },
+ {
+  "id": "D212",
+  "learning_aim": "D",
+  "topic": "D2.1 Accurate records — recording findings",
+  "command_verb": "Evaluate",
+  "marks": 9,
+  "ao": "AO2/AO3",
+  "scenario": "A hospital trust is writing a procedure that its IT security team must follow whenever a device involved in an incident is seized.",
+  "question": "Evaluate the importance of having a written procedure for seizing devices.",
+  "guidance": "(9)",
+  "type": "extended_levels",
+  "mark_scheme": {
+   "instruction": "Levels-based mark scheme: best fit, judged on application to the context, analysis, balance and a supported conclusion.",
+   "indicative_content": [
+    "Every investigator follows the same steps, so mistakes that destroy evidence are less likely",
+    "Covers decisions such as live capture versus powering down, battery removal and network isolation",
+    "Requires recording: photographs, contemporaneous notes, chain of custody, so evidence is admissible",
+    "Packaging, labelling and Faraday bags for mobile devices",
+    "Collecting passcodes from users where lawful so devices can be examined",
+    "But a procedure cannot cover every device or situation; it must be kept up to date and staff must be trained",
+    "Following it rigidly could slow a response when patient care systems are affected",
+    "Conclusion: very important for reliable evidence, but only effective if staff are trained and it is reviewed"
+   ],
+   "level_descriptors": [
+    {
+     "level": 1,
+     "marks": "1–3",
+     "descriptor": "Basic knowledge, only partly applied to the context; may look at one side only. Points are listed rather than broken down. Any conclusion is superficial or unsupported."
+    },
+    {
+     "level": 2,
+     "marks": "4–6",
+     "descriptor": "Good, relevant knowledge applied to the context, covering both sides. Points are broken down and developed. The conclusion is partly supported by the points made."
+    },
+    {
+     "level": 3,
+     "marks": "7–9",
+     "descriptor": "Thorough knowledge applied to the context throughout, with both sides balanced. Points are fully developed and weighed against each other. The conclusion is well supported."
+    }
+   ],
+   "additional_guidance": "The indicative content is not a checklist: credit any relevant, accurate point applied to the scenario. An answer with no conclusion cannot reach Level 3."
+  }
  }
 ]

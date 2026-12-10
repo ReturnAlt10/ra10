@@ -18,11 +18,13 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = 'http://127.0.0.1:5500/revision/btec/level-3/%s/unit-%d/index.html'
 SLUGS = ['computing-aaq', 'construction-aaq', 'early-childhood-development-aaq', 'engineering-aaq',
-         'health-and-social-care-aaq', 'medical-science-aaq']
+         'health-and-social-care-aaq', 'medical-science-aaq', 'applied-science-aaq']
+NO_PEARSON = {'applied-science-aaq'}          # no Pearson paper is published: 6 RA10 cards only
+ONLY = {'applied-science-aaq': [1, 2, 3]}      # units built so far (keep in step with build_apps.py SUBJECTS)
 
 
 def units_for(slug):
-    return [u['n'] for u in json.load(io.open(os.path.join(HERE, 'out', slug + '.spec.json'), encoding='utf-8'))]
+    return [u['n'] for u in json.load(io.open(os.path.join(HERE, 'out', slug + '.spec.json'), encoding='utf-8')) if u['n'] in ONLY.get(slug, [u['n']])]
 
 
 def test_unit(b, slug, n, shots):
@@ -68,7 +70,7 @@ def test_unit(b, slug, n, shots):
     problems = list(errs)
     if svgs < 1:
         problems.append('guide has no diagrams')
-    if exam and cards < 7:
+    if exam and cards < (6 if slug in NO_PEARSON else 7):
         problems.append('only %d paper cards' % cards)
     if sw > 390:
         problems.append('phone layout scrolls sideways (%dpx)' % sw)

@@ -48,6 +48,14 @@
       ${g.topics.map(([code,name])=>`<button class="guide-toc-topic-link" onclick="guideScrollTo('gt-${code}')">${code} ${name}</button>`).join('')}
     </div>
   </div>`).join('')}
+  <div class="guide-toc-aim-group">
+    <button class="guide-toc-aim-link" onclick="guideScrollTo('guide-exam')">
+      <span class="guide-toc-badge">&#127919;</span>Exam technique
+    </button>
+    <div class="guide-toc-topic-links">
+      ${[['EX1','The paper at a glance'],['EX2','Command words'],['EX3','Lessons from the 2026 exam'],['EX4','The 9-mark evaluation'],['EX5','Worked example']].map(([code,name])=>`<button class="guide-toc-topic-link" onclick="guideScrollTo('gt-${code}')">${name}</button>`).join('')}
+    </div>
+  </div>
 </div>`;
   }
 
@@ -535,6 +543,83 @@ Students confuse phishing and spear phishing. Remember: phishing is <strong>gene
 <p><strong>Writing security reports</strong> — a clear structure (title, contents, introduction, headings, numbered/bulleted points, conclusions, footnotes, citations) that analyses the incident to identify errors/omissions in procedures and preventative measures, delays in detection, and remedial actions, plus improvements to IT policies and security protection measures (physical, software, hardware, processes, training).</p>`,true)
   ]);
 
+  /* ---- Exam technique (free) — RA10's own advice, based on the Summer 2026 paper, mark scheme and examiners' report ---- */
+  const examTech = `
+<div class="guide-aim-section" id="guide-exam">
+  <div class="guide-aim-hd">
+    <div class="guide-aim-badge" style="font-size:1rem">&#127919;</div>
+    <div>
+      <div class="guide-aim-title">Exam technique: how Unit 2 is marked</div>
+      <div class="guide-aim-subtitle">Command words, the 9-mark evaluation and the mistakes that cost most marks in the first exam (Summer 2026)</div>
+    </div>
+  </div>
+  ${topic('EX1', 'The paper at a glance', `
+<table class="g-table"><thead><tr><th>Feature</th><th>What to expect</th></tr></thead><tbody>
+<tr><td>Time and marks</td><td>2 hours 15 minutes, 90 marks. That is 1.5 minutes per mark, so about 13 minutes for each 9-mark question and 3 minutes for a 2-mark question.</td></tr>
+<tr><td>Layout</td><td>One organisation runs through the whole paper. Four questions of 22 or 23 marks. Each question starts with short 1–4 mark items and ends with a 9-mark <em>Evaluate</em>.</td></tr>
+<tr><td>Question themes</td><td>In the first exam: Q1 threats, Q2 network components and vulnerabilities, Q3 network infrastructure and security measures, Q4 legal responsibilities and forensics. Expect every learning aim to be tested.</td></tr>
+<tr><td>Diagram</td><td>Q1(a) has been a 2-mark “complete the network diagram”: one mark for the right device, one for connecting it in the right place. The shape you draw does not matter, but <strong>label the device</strong>.</td></tr>
+</tbody></table>
+<div class="exam-tip"><div class="tip-label">&#128161; How hard was it?</div>Pearson’s examiners’ report for the first exam gives a mean of about 27 out of 90. Most marks were lost on precise technical points and on the 9-mark questions, so learning the exact terms below and practising the 9-mark structure is the fastest way to gain marks.</div>`, true)}
+  ${topic('EX2', 'Command words and what earns each mark', `
+<table class="g-table"><thead><tr><th>Command word</th><th>Marks</th><th>What gets the marks</th></tr></thead><tbody>
+<tr><td><strong>Name</strong></td><td>1 each</td><td>A short, <em>specific</em> answer. No explanation needed. “Bluetooth” scores; “radio” is too vague. Never repeat the example given in the question.</td></tr>
+<tr><td><strong>Explain</strong></td><td>2</td><td>Point (1) + a <strong>linked expansion</strong> that says why or how (1). “It changes its code (1) <em>so its signature no longer matches</em> the anti-virus database (1).”</td></tr>
+<tr><td><strong>Explain</strong></td><td>3</td><td>Point (1) + explanation (1) + a further expansion or example (1).</td></tr>
+<tr><td><strong>Explain two</strong></td><td>4</td><td>Two separate points, each with its own linked expansion (2 + 2). Write them in the numbered spaces.</td></tr>
+<tr><td><strong>Describe</strong></td><td>2–4</td><td>Linked points that show how something works, step by step.</td></tr>
+<tr><td><strong>Complete</strong></td><td>2</td><td>Add the labelled device and draw its connection.</td></tr>
+<tr><td><strong>Evaluate</strong></td><td>9</td><td>Both sides, applied to the organisation, weighed up, with a supported conclusion (see EX4).</td></tr>
+</tbody></table>
+<div class="exam-tip"><div class="tip-label">&#128161; The 1-mark trap</div>In the first exam, many 2-mark “Explain” answers scored 1 because they named the right thing and stopped. After every point, add <strong>“so…”</strong>, <strong>“which means…”</strong> or <strong>“because…”</strong> and finish the thought.</div>`)}
+  ${topic('EX3', 'Lessons from the first exam: precise answers', `
+<p>These are the areas that scored lowest in Summer 2026, with the kind of answer that earns credit. They are written by RA10 from the published mark scheme and report.</p>
+<table class="g-table"><thead><tr><th>Topic</th><th>What lost marks</th><th>What earns marks</th></tr></thead><tbody>
+<tr><td>Tools that <em>assess</em> vulnerabilities</td><td>Naming a firewall or anti-virus software: they <em>protect</em> a system</td><td>Port scanner, network mapper, vulnerability scanner, registry checker</td></tr>
+<tr><td>Gateway</td><td>“Connects networks” and nothing more</td><td>Connects networks that use <strong>different protocols / address spaces</strong> and translates between them</td></tr>
+<tr><td>Polymorphic virus</td><td>“It changes” with no reason</td><td>Changes its code / encrypts itself each time, <strong>so its signature changes</strong> and signature scanning misses it</td></tr>
+<tr><td>Unknown malware</td><td>Naming heuristics without saying why they work</td><td>Heuristic / behaviour analysis looks for <strong>suspicious code or behaviour</strong>, so it does not need a known signature</td></tr>
+<tr><td>Live forensics</td><td>“Volatile data would be lost” with no detail</td><td>Data in <strong>RAM</strong> (running processes, network connections, encryption keys) is lost at power-off. Live analysis captures it without switching the device off</td></tr>
+<tr><td>Forensic examination</td><td>General answers that are not about the digital evidence</td><td>Image the drive with a write blocker; check user and system logs, the registry, file and program settings, security-software alerts; recover deleted files</td></tr>
+<tr><td>Data packet</td><td>Naming parts without saying what they hold</td><td><strong>Header</strong>: addresses and control information. <strong>Payload</strong>: the data. <strong>Trailer</strong>: error checking and end-of-packet marker</td></tr>
+<tr><td>Wi-Fi attack vectors</td><td>DoS / DDoS (not credited as a Wi-Fi vector)</td><td>Evil twin, eavesdropping / packet sniffing, deauthentication, packet injection, man-in-the-middle</td></tr>
+<tr><td>Operational loss</td><td>Giving financial or reputational loss</td><td>Loss of <strong>service availability</strong>, <strong>data availability</strong> or production output</td></tr>
+<tr><td>Accidental damage</td><td>“Data leak”, which does not damage the system</td><td>Fire, flood or spilt drink, power loss, dropping hardware</td></tr>
+<tr><td>Secure disposal</td><td>Deleting files or making a backup</td><td>Overwrite / wipe several times; degauss; physically shred or crush, <strong>and say how</strong></td></tr>
+<tr><td>Legislation</td><td>Naming the act only</td><td>Name the act <strong>and</strong> say why it applies, e.g. Computer Misuse Act 1990 because the attacker gained unauthorised access</td></tr>
+<tr><td>Physical access</td><td>Writing about logging in to a computer</td><td>Getting into the <em>room</em>: tailgating, forced entry, a stolen or cloned card, impersonating staff</td></tr>
+<tr><td>Multi-factor authentication</td><td>Naming a firewall or anti-virus</td><td>A second factor from a different type, e.g. a code sent to a phone or from an app, that must be entered after the password</td></tr>
+</tbody></table>`)}
+  ${topic('EX4', 'The 9-mark evaluation', `
+<p>All 9-mark questions are marked in three levels on the same grid: application to the context (AO2), analysis (AO3a) and evaluation with a conclusion (AO3b).</p>
+<table class="g-table"><thead><tr><th>Level</th><th>Marks</th><th>What it looks like</th></tr></thead><tbody>
+<tr><td>1</td><td>1–3</td><td>Generic or one-sided, a few loosely linked points, a conclusion that is missing or not backed up</td></tr>
+<tr><td>2</td><td>4–6</td><td>Both sides, relevant to the organisation, points broken down, a conclusion that is partly supported</td></tr>
+<tr><td>3</td><td>7–9</td><td>Balanced and consistently about the organisation, every point developed, a conclusion that clearly follows from the points made</td></tr>
+</tbody></table>
+<p><strong>A plan that works (about 13 minutes):</strong></p>
+<ol>
+<li>Underline the organisation’s systems, people and data in the question and the scenario.</li>
+<li>Make <strong>two or three points on each side</strong> (benefit and drawback, or threat and how it is reduced). Develop each one: what it is, how it applies to <em>this</em> organisation and the consequence.</li>
+<li>Weigh them: say which point matters most and why, e.g. “the biggest risk is … because the payroll data is personal and sensitive.”</li>
+<li>Finish with a <strong>conclusion that answers the question</strong> and gives a condition, e.g. “It is worth doing <em>if</em> … ”.</li>
+</ol>
+<div class="exam-tip"><div class="tip-label">&#128161; Why 9-markers scored so low</div>In the first exam the average on each 9-mark question was only 2 to 3 marks out of 9. Typical problems were a single point, no link to the organisation, and no conclusion. An answer with three developed points on each side, each tied to the scenario, and a reasoned conclusion reaches Level 3.</div>`)}
+  ${topic('EX5', 'Worked example (RA10 question)', `
+<p><em>Question (RA10 Paper 6):</em> Explain why a rootkit is difficult for anti-malware software to detect. (2)</p>
+<table class="g-table"><thead><tr><th>Answer</th><th>Mark</th><th>Why</th></tr></thead><tbody>
+<tr><td>“A rootkit hides.”</td><td>0</td><td>Too vague: it does not say how it hides or why that matters</td></tr>
+<tr><td>“It changes the operating system to hide itself.”</td><td>1</td><td>Correct point, but no linked expansion</td></tr>
+<tr><td>“It changes parts of the operating system to hide itself, <strong>so</strong> security software that relies on the operating system cannot see its files or processes.”</td><td>2</td><td>Point plus a linked expansion</td></tr>
+</tbody></table>
+<p><em>Question (RA10 Paper 7, 9 marks):</em> Evaluate the effectiveness of mobile device management (MDM) in preventing similar attacks. A Level 3 skeleton:</p>
+<ul>
+<li><strong>For:</strong> enforces passcodes, encryption and screen lock on every tablet → the lost tablet would have been unreadable. Remote wipe and lock as soon as a loss is reported → the attacker loses access.</li>
+<li><strong>Against:</strong> it only works if drivers report the loss quickly, and here the network was used before the report. It costs money and needs set-up and training. It does not stop other attack routes such as phishing.</li>
+<li><strong>Judgement:</strong> MDM removes the weakness that caused this incident, so it is highly effective <em>if</em> it is combined with immediate reporting and blocking lost devices from the network.</li>
+</ul>`)}
+</div>`;
+
   /* ---- Key Terms Glossary ---- */
   const glossary = `
 <div class="guide-aim-section" id="guide-glossary">
@@ -594,6 +679,7 @@ Students confuse phishing and spear phishing. Remember: phishing is <strong>gene
     ${aimB}
     ${aimC}
     ${aimD}
+    ${examTech}
     ${glossary}
   </div>
 </div>`;

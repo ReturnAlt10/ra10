@@ -1,6 +1,6 @@
 /* BTEC Level 3 IT Unit 2 — Cyber Security and Incident Management: configuration for the shared paper viewer
    (../../business/shared/biz-papers.js). Exam: 2 hours 15 minutes, 90 marks, one scenario, four questions,
-   each ending in a 9-mark evaluation. This unit is new for the 2025 AAQ specification, so the only Pearson paper so far is the SAM. */
+   each ending in a 9-mark evaluation. No exam-board papers are reproduced: all papers are RA10 practice papers. */
 (function () {
   'use strict';
   const RULES = [
@@ -37,9 +37,9 @@
     howto: ['Read the scenario first. Every question in a Unit 2 paper is about the same organisation, so keep coming back to it.',
       'Switch to “Answer online” and write your answers. For diagram questions, draw on the page or upload a photo. Then reveal the mark scheme, self-mark, or use the AI Examiner.',
       'Exam layout: 2 hours 15 minutes, 90 marks, four questions of about 22 marks each. Each one builds up from 1–4 mark questions to a 9-mark evaluation.'],
-    paperNote: 'Unit 2 is a new unit for the 2025 AAQ specification, so the only official Pearson paper so far is the sample assessment (SAM). The RA10 papers follow exactly the same layout and mark scheme style.',
-    specGroups: { new: { t: 'Current specification · 2025 AAQ', d: 'Official Pearson material for this unit.' } },
-    legal: 'Sample assessment text © Pearson Education Ltd, reformatted by RA10 for revision. Figures are redrawn by RA10.',
+    paperNote: 'Every paper here is written by RA10. They follow the real exam layout (one scenario, four questions of 22–23 marks, a 9-mark evaluation in each) and the command words and mark-scheme style of the Summer 2026 exam. Pearson papers are not reproduced on RA10: ask your teacher for official past papers.',
+    specGroups: { new: { t: 'Current specification · 2025 AAQ', d: 'RA10 practice papers for this unit.' } },
+    legal: 'RA10 practice papers: scenarios, questions, figures and mark schemes written by RA10 for revision. Not official Pearson material.',
     classify: function (text, section, q, p, own) {
       for (const t of [own, text]) if (t) for (const [aim, re] of RULES) if (re.test(t)) return aim;
       return 'A';

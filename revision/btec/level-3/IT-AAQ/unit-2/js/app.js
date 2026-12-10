@@ -1049,13 +1049,13 @@ function applyGuideAccessRules() {
 
   const fullAccess = canViewFullRevisionGuide();
   sections.forEach((section) => {
-    const isAimA = section.id === 'guide-aim-A';
+    const isAimA = section.id === 'guide-aim-A' || section.id === 'guide-exam';   // exam technique is free too
     setGuideSectionLocked(section, !fullAccess && !isAimA);
   });
 
   container.querySelectorAll('.guide-toc-aim-group').forEach((group) => {
     const link = group.querySelector('.guide-toc-aim-link');
-    const isAimA = !!(link && (link.getAttribute('onclick') || '').includes('guide-aim-A'));
+    const isAimA = !!(link && /guide-aim-A|guide-exam/.test(link.getAttribute('onclick') || ''));
     setGuideTocLocked(group, !fullAccess && !isAimA);
   });
   
@@ -1297,7 +1297,8 @@ function buildQuestionFigure(q) {
   if (!q || !q.figure) return null;
   const src = String(q.figure).trim();
   const fig = el('div', { class: 'q-figure' });
-  fig.appendChild(el('div', { class: 'q-figure-label' }, 'Figure 1'));
+  const num = String((q.scenario || '') + ' ' + (q.question || '')).match(/\bFigure\s+(\d+)/i);   // label it as the question names it
+  fig.appendChild(el('div', { class: 'q-figure-label' }, 'Figure ' + (num ? num[1] : '1')));
   const svgDiv = el('div', { class: 'q-figure-svg' });
   fig.appendChild(svgDiv);
 
@@ -1683,7 +1684,7 @@ function renderMock(mock) {
   };
   const lineDensity = $('#opt-line-density') ? $('#opt-line-density').value : 'normal';
 
-  // Pearson SAM-style front cover: candidate details, then the unit header block.
+  // Exam-style front cover (RA10 mock, not an official paper): candidate details, then the unit header block.
   const cover = el('div', { class: 'paper-cover' });
   cover.appendChild(el('div', { class: 'pc-candidate' },
     el('div', { class: 'pc-row' }, el('span', { class: 'pc-label' }, 'Candidate surname'), el('span', { class: 'pc-underline' })),
@@ -1691,8 +1692,8 @@ function renderMock(mock) {
     el('div', { class: 'pc-row' }, el('span', { class: 'pc-label' }, 'Centre Number'), el('span', { class: 'pc-underline short' }), el('span', { class: 'pc-label' }, 'Learner Registration Number'), el('span', { class: 'pc-underline short' }))
   ));
   cover.appendChild(el('div', { class: 'pc-title-block' },
-    el('p', { class: 'pc-eyebrow' }, 'Pearson Level 3 Alternative Academic Qualification BTEC National (Extended Certificate)'),
-    el('p', { class: 'pc-sam' }, 'Sample assessment material'),
+    el('p', { class: 'pc-eyebrow' }, 'BTEC National (Extended Certificate) · Alternative Academic Qualification'),
+    el('p', { class: 'pc-sam' }, 'RA10 mock paper · not an official Pearson paper'),
     el('p', { class: 'pc-time' }, `Time ${Math.round(totalMarks * 4 / 3)} minutes`),
     el('div', { class: 'pc-meta-row' }, el('span', null, 'Paper reference'), el('span', null, `Total Marks  ${totalMarks}`)),
     el('p', { class: 'pc-unit' }, 'Information Technology'),
@@ -3892,7 +3893,7 @@ function itExaminerContext(qs) {
   const VERB = /\b(State|Give|Identify|Name|Label|Outline|Explain|Describe|Discuss|Evaluate|Assess|Analyse|Justify|Compare|Complete|Annotate|Draw|Calculate)\b/;
   (qs || []).forEach((q) => {
     q.subject = 'Information Technology';
-    const v = String(q.question || '').match(VERB);   // the shared engine takes the first word ("BCTAA …")
+    const v = String(q.question || '').match(VERB);   // the shared engine takes the first word ("FF …")
     if (v) q.command_verb = v[1];
     const p = (window.BIZ_PAPERS || []).find((x) => x.id === q.paper_id);
     if (!p || !Array.isArray(p.items)) return;
