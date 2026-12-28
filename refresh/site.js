@@ -1812,7 +1812,7 @@ document.addEventListener('click', function (e) {
     if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
-  if (/^\/(?!\/)/.test(href) && !/\.(html?|pdf|png|jpe?g|svg|webp|xml|txt|json|js|css|zip|docx?|pptx?|xlsx?)(\?|#|$)/i.test(href) && !/^\/(legal|admin|tools|school|study-hub|prorevise)(\/|$)/.test(href)) {
+  if (/^\/(?!\/)/.test(href) && !/\.(html?|pdf|png|jpe?g|svg|webp|xml|txt|json|js|css|zip|docx?|pptx?|xlsx?)(\?|#|$)/i.test(href) && !/^\/(legal|admin|tools|school|study-hub|prorevise|moving)(\/|$)/.test(href)) {
     e.preventDefault();
     if (!a.getAttribute('onclick')) go(href);
   }
