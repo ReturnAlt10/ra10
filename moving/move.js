@@ -152,7 +152,7 @@
     dlg = document.createElement('dialog'); dlg.id = 'ra10off'; dlg.setAttribute('aria-labelledby', 'ra10off-t'); dlg.setAttribute('aria-describedby', 'ra10off-d');
     dlg.innerHTML = '<div class="top"><div class="orb"><img src="/moving/shield-white.png" alt=""></div><button type="button" class="x" data-x aria-label="Close"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>' +
       '<div class="in"><h2 id="ra10off-t">' + (pdf ? 'PDF downloads are now on ProRevise' : 'AI features are now on ProRevise') + '</h2><p id="ra10off-d">' +
-      (pdf ? 'Printing and PDF downloads are off on RA10.' + (open ? ' You can still read everything here until ' + CLOSES_TEXT + '.' : '') : 'They’re switched off on RA10. Sign in to ProRevise with the same email you use here. It’s free to start.') + '</p>' +
+      (pdf ? 'Printing and PDF downloads are off on RA10.' + (open ? ' You can still read everything here until ' + CLOSES_TEXT + '.' : '') : 'They’re switched off on RA10. Create a free ProRevise account with the same email you use here, and your progress comes with you.') + '</p>' +
       '<ul>' + rows.map(function (r) { return '<li>' + ico(r[0]) + '<span>' + r[1] + '</span></li>'; }).join('') + '</ul>' +
       '<a class="go" href="https://prorevise.co.uk" target="_blank" rel="noopener">Go to ProRevise</a><button type="button" class="stay" data-x>Stay on RA10</button></div>';
     dlg.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === dlg || e.target.closest('[data-x]')) dlg.close(); });

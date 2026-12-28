@@ -95,7 +95,7 @@ function startPage(root) {
         v.style.transform = 'translateX(' + ((1 - inn) * 100 - gone * 100) + '%)'; v.style.visibility = inn < .01 || gone > .99 ? 'hidden' : 'visible';
       });
       $$('[data-rg]', el).forEach((g) => { const t = +g.dataset.rg === n ? seg(u, .55, .9) : 0; g.style.opacity = t > 0 && t < 1 ? 1 - t * .75 : 0; g.style.transform = 'scale(' + (.92 + t * .3) + ')'; });
-      $('[data-type]', el).style.clipPath = 'inset(0 ' + (1 - seg(s, 1.16, 1.5)) * 100 + '% 0 0)';
+      $('[data-type]', el).style.clipPath = 'inset(0 ' + (1 - seg(s, 2.16, 2.5)) * 100 + '% 0 0)';
       $('[data-pw]', el).style.clipPath = 'inset(0 ' + (1 - seg(s, 4.16, 4.5)) * 100 + '% 0 0)';
       $('[data-let]', el).style.transform = 'translateY(' + (1 - out(seg(s, 3.14, 3.4))) * 70 + '%)';
       $$('[data-cd]', el).forEach((c, i) => { c.style.opacity = seg(s, 3.42 + i * .07, 3.47 + i * .07); });
