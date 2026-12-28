@@ -39,13 +39,13 @@
   var units = /^\/revision\//.test(location.pathname) && now >= PDF_OFF, lastTap = 0, dlg = null, orb = null;
   switchOff();
 
-
   var q = new URLSearchParams(location.search), root = document.documentElement, box = null, timer = 0;
   // Leave sign-in links (password reset, email confirmation, Google) and links to other pages alone.
   var signingIn = /access_token=|error_description=|type=recovery|type=invite|[?&]code=/.test(location.search + location.hash);
   var home = /^\/(index\.html)?$/.test(location.pathname) && !q.has('__route') && !/^#\//.test(location.hash);
   if (home && !signingIn && days >= 0 && (q.get('move') === '1' || (get(localStorage, KEY) !== stage && get(localStorage, HERE) !== stage))) open();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bar); else bar();
+  if (/^\/revision\//.test(location.pathname) && days >= 0) nudge();
 
   function open() {
     if (box) return;
@@ -167,6 +167,40 @@
       orb = m.createOrb(host, { state: 'idle', palette: [{ l: .86, c: .11, h: 215 }, { l: .66, c: .19, h: 255 }, { l: .52, c: .24, h: 292 }], params: { dispersion: .2, rim: .6, whiteSpread: 0, grain: .05, softness: .85, toneMap: .7 }, audio: 'simulated', field: 'noise', noise: 'simplex' });
       orb.canvas.setAttribute('aria-hidden', 'true'); host.classList.add('live');
     }).catch(function () {});
+  }
+
+  /* ── A small note under an auto-mark or quiz result, once a day ─────────────────────────
+     Auto-mark and quizzes stay on until RA10 closes; this only points people to ProRevise after they have their result. */
+  function nudge() {
+    var DAY_KEY = 'ra10_moving_nudge_day', today = now.toDateString();
+    var RESULTS = '.automark-box,.quiz-results-card,.quiz-stage.quiz-results,#quiz-container>.quiz-results';
+    if (get(localStorage, DAY_KEY) === today) return;
+    var mo = new MutationObserver(function (list) {
+      if (Date.now() - lastTap > 30000) return;   // only a result someone just asked for, not one restored with the page
+      for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) {
+        var n = list[i].addedNodes[j]; if (n.nodeType !== 1) continue;
+        var r = n.matches(RESULTS) ? n : n.querySelector(RESULTS);
+        if (r && r.isConnected) { mo.disconnect(); if (get(localStorage, DAY_KEY) !== today) show(r); return; }
+      }
+    });
+    mo.observe(root, { childList: true, subtree: true });
+    function show(after) {
+      set(localStorage, DAY_KEY, today);
+      var css = document.createElement('style');
+      css.textContent = '#ra10mv-tip{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:14px 52px 14px 16px;border-radius:16px;background:#1E40AF;color:#fff;font:500 15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;text-align:left}#ra10mv-tip img{flex:none;width:34px;height:auto;margin:0}#ra10mv-tip p{flex:1;min-width:0;margin:0;padding:0;color:#fff!important;font:inherit}#ra10mv-tip b{display:block;color:#fff!important;font-weight:700}#ra10mv-tip a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:4px 18px;border-radius:99px;background:#fff;color:#1E40AF;font-weight:700;text-decoration:none}#ra10mv-tip a:hover{background:#E6ECFF}#ra10mv-tip button{position:absolute;right:4px;top:4px;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}#ra10mv-tip :focus-visible{outline:3px solid #F5B8FF;outline-offset:2px}@media (max-width:560px){#ra10mv-tip{flex-wrap:wrap}#ra10mv-tip p{flex-basis:calc(100% - 48px)}#ra10mv-tip a{flex:1 0 100%;justify-content:center;margin-right:-36px}}#ra10mv-tip.quiet{display:block;margin:10px 0 0;padding:0;border-radius:0;background:none;color:inherit;font-size:14px}#ra10mv-tip.quiet p{color:inherit!important;opacity:.85}#ra10mv-tip.quiet a{display:inline-block;min-height:0;margin:0;padding:6px 0;border-radius:0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}@media print{#ra10mv-tip{display:none}}';
+      document.head.appendChild(css);
+      var t = document.createElement('div'); t.id = 'ra10mv-tip'; t.setAttribute('role', 'note');
+      var closes = 'RA10 closes ' + (days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'on ' + CLOSES_TEXT);
+      if (after.classList.contains('automark-box')) {   // mid-practice: one plain line, no box
+        t.className = 'quiet';
+        t.innerHTML = '<p>' + closes + '. <a href="/moving/" target="_blank" rel="noopener">Move to ProRevise</a></p>';
+        after.insertAdjacentElement('afterend', t);
+        return;
+      }
+      t.innerHTML = '<img src="/moving/shield-white.png" alt=""><p><b>' + closes + '</b>Carry on revising on ProRevise. Use the same email and keep your progress.</p><a href="/moving/" target="_blank" rel="noopener">See how to move</a><button type="button" aria-label="Hide this message"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>';
+      t.querySelector('button').addEventListener('click', function () { t.remove(); });
+      after.insertAdjacentElement('afterend', t);
+    }
   }
 
   function bar() {

@@ -5,7 +5,7 @@
   // "RA10 closes on…" bar. It does nothing on the live site until LIVE is set in /moving/move.js.
   if (!window.RA10Move && location.protocol !== 'file:') {
     var mv = document.createElement('script');
-    mv.src = '/moving/move.js?v=6';
+    mv.src = '/moving/move.js?v=7';
     (document.head || document.documentElement).appendChild(mv);
   }
   function signedIn() {
