@@ -9,6 +9,7 @@ import { IT_U2_SYSTEM, buildItUnit2Prompt, itUnit2PostProcess, isItUnit2 } from 
 import { IT_U14_SYSTEM, buildItUnit14Prompt, itUnit14PostProcess, isItUnit14 } from "./it_unit14_examiner.ts";
 import { OCR_CS_SYSTEM, buildOcrCsPrompt, ocrCsPostProcess, isOcrComputerScience } from "./ocr_cs_examiner.ts";
 import { requireTermsAccepted } from "../_shared/legal.ts";
+import { aiOffResponse } from "../_shared/ai-off.ts";
 import { STUDY_HUB_SYSTEM, buildStudyHubPrompt, studyHubPostProcess, isStudyHubQuestion, isLevelledScheme, mergeOpinions, ANNOTATE_SYSTEM, buildAnnotatePrompt, cleanAnnotations, annotationsFromAwarded, REWRITE_SYSTEM, buildRewritePrompt, cleanRewrite } from "../_shared/study_hub_examiner.ts";
 
 const ALLOWED_ORIGINS = [
@@ -445,6 +446,8 @@ export default Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 200, headers: corsHeaders });
   }
+  const off = aiOffResponse(corsHeaders);
+  if (off) return off;
 
   try {
     if (req.method !== "POST") {

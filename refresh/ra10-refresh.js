@@ -33,6 +33,13 @@
     }
   })();
 
+  // "RA10 closes on…" bar. It does nothing on the live site until LIVE is set in /moving/move.js.
+  if (!window.RA10Move && location.protocol !== "file:") {
+    var mv = document.createElement("script");
+    mv.src = "/moving/move.js?v=4";
+    (document.head || document.documentElement).appendChild(mv);
+  }
+
   // Feature scripts for every page. (These used to sit inside injectGlass, which returns
   // early on the main site because index.html links the glass stylesheet itself — so the
   // XP layer and activity tracking never loaded there.)

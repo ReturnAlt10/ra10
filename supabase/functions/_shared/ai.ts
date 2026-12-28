@@ -1,6 +1,8 @@
 // Shared AI provider fallback (OpenRouter → DeepSeek → OpenAI → Gemini), same
 // order and env vars as ai-assign / ai-mark. Returns the first successful reply.
 
+import { aiOff } from "./ai-off.ts";
+
 type ProviderConfig = { name: string; endpoint: string; models: string[]; apiKey: string; timeout: number };
 
 function list(env: string): string[] {
@@ -9,6 +11,7 @@ function list(env: string): string[] {
 
 export function providers(timeout = 25000): ProviderConfig[] {
   const out: ProviderConfig[] = [];
+  if (aiOff()) return out;   // daily games then use the unit's own quiz questions, and school reports skip the AI part
   const or = Deno.env.get("OPENROUTER_API_KEY") || "";
   const ds = Deno.env.get("DEEPSEEK_API_KEY") || "";
   const oa = Deno.env.get("OPENAI_API_KEY") || "";

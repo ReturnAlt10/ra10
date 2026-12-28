@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireTermsAccepted } from "../_shared/legal.ts";
+import { aiOffResponse } from "../_shared/ai-off.ts";
 
 // AI Assigner / AI Helper — revision assistant across all RA10 units.
 // Two modes:
@@ -364,6 +365,8 @@ export default Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 200, headers: corsHeaders });
   }
+  const off = aiOffResponse(corsHeaders);
+  if (off) return off;
 
   try {
     if (req.method !== "POST") {

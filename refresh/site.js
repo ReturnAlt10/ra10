@@ -170,7 +170,13 @@ function measureShellChrome() {
   const dock = document.querySelector('.mobile-bottom-nav');
   const visible = (el) => el && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0;
   const top = visible(mobileTop) ? mobileTop : (visible(desktopNav) ? desktopNav : null);
-  if (top) rootStyle.setProperty('--shell-nav-h', Math.ceil(top.getBoundingClientRect().bottom + (top === desktopNav ? 8 : 0)) + 'px');
+  // "RA10 closes on…" bar (/moving/move.js): above the navbar on computers, under the header on phones.
+  const moveBar = document.getElementById('ra10mv-bar');
+  const barH = visible(moveBar) ? Math.ceil(moveBar.getBoundingClientRect().height) : 0;
+  const phone = top === mobileTop;
+  rootStyle.setProperty('--mv-nav', (phone ? 0 : barH) + 'px');
+  rootStyle.setProperty('--mv-top', (phone && top ? Math.ceil(top.getBoundingClientRect().bottom) : 0) + 'px');
+  if (top) rootStyle.setProperty('--shell-nav-h', Math.ceil(top.getBoundingClientRect().bottom + (phone ? barH : 8)) + 'px');
   if (visible(dock)) rootStyle.setProperty('--shell-dock-h', Math.ceil(window.innerHeight - dock.getBoundingClientRect().top + 8) + 'px');
   else rootStyle.setProperty('--shell-dock-h', '0px');
 }
@@ -6939,6 +6945,7 @@ async function waitForRA10Sdk(timeoutMs) {
     }
 
     async function showTransitionPopup() {
+      if (window.RA10Move && RA10Move.active) return;   // "unlimited credits" would contradict the ProRevise move page
       await seenReady();
       if (transitionPopupSeen()) return;
       if (document.getElementById('transition-popup-overlay')) return;
@@ -8149,13 +8156,14 @@ async function waitForRA10Sdk(timeoutMs) {
   const ssSet = (k) => { try { sessionStorage.setItem(k, '1'); } catch (e) {} };
 
   function busy() {
-    return !!document.querySelector('#transition-popup-overlay, #profile-setup-overlay.open, .auth-overlay.open, #cf-ann-pop, .ra10u-overlay, #ra10-profile-card, .unit-menu-hint, #shfree-pop, #prv-pop')
+    return !!document.querySelector('#transition-popup-overlay, #profile-setup-overlay.open, .auth-overlay.open, #cf-ann-pop, .ra10u-overlay, #ra10-profile-card, .unit-menu-hint, #shfree-pop, #prv-pop, #ra10mv')
       || document.body.classList.contains('unit-shell-mode');
   }
 
   async function maybeShow() {
     if (window.ra10SeenReady) await window.ra10SeenReady();
     if (ssGet(SESSION_KEY) || (signedIn() && lsGet(KEY))) return;
+    if (window.RA10Move && RA10Move.active) return;   // don't promote RA10's AI while the move page says it is off
     if (/^\/study-hub/.test(location.pathname)) return;
     // The ProRevise move notice goes first; never stack this one straight after it in the same session.
     if (ssGet('ra10_prorevise_session_closed')) return;
@@ -8235,13 +8243,14 @@ async function waitForRA10Sdk(timeoutMs) {
   const ssSet = (k) => { try { sessionStorage.setItem(k, '1'); } catch (e) {} };
 
   function busy() {
-    return !!document.querySelector('#transition-popup-overlay, #profile-setup-overlay.open, .auth-overlay.open, #cf-ann-pop, .ra10u-overlay, #ra10-profile-card, .unit-menu-hint, #shfree-pop, #prv-pop')
+    return !!document.querySelector('#transition-popup-overlay, #profile-setup-overlay.open, .auth-overlay.open, #cf-ann-pop, .ra10u-overlay, #ra10-profile-card, .unit-menu-hint, #shfree-pop, #prv-pop, #ra10mv')
       || document.body.classList.contains('unit-shell-mode');
   }
 
   async function maybeShow() {
     if (window.ra10SeenReady) await window.ra10SeenReady();
     if (ssGet(SESSION_KEY) || (signedIn() && lsGet(KEY))) return;
+    if (window.RA10Move && RA10Move.active) return;   // /moving/move.js replaces this notice
     if (/^\/(prorevise|study-hub|admin|legal)(\/|$)/.test(location.pathname)) return;
     if (busy()) { if (++tries < 20) setTimeout(maybeShow, 4000); return; }
     show();

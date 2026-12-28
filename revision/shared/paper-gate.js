@@ -2,6 +2,12 @@
    These pages don't load the full SDK, so this reads the stored RA10 session (ra10.auth.token). */
 (function () {
   'use strict';
+  // "RA10 closes on…" bar. It does nothing on the live site until LIVE is set in /moving/move.js.
+  if (!window.RA10Move && location.protocol !== 'file:') {
+    var mv = document.createElement('script');
+    mv.src = '/moving/move.js?v=4';
+    (document.head || document.documentElement).appendChild(mv);
+  }
   function signedIn() {
     try {
       var raw = localStorage.getItem('ra10.auth.token');

@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { aiOffResponse } from '../_shared/ai-off.ts';
 
 // Owner-only: summarises a moderator applicant (activity, XP, account age,
 // forum behaviour, their own words) into a short recommendation. The result is
@@ -104,6 +105,9 @@ serve(async (req) => {
   const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
   const { data: auth } = await admin.auth.getUser(token);
   if (!OWNER_EMAILS.includes(String(auth?.user?.email || '').toLowerCase())) return json(403, { error: 'Owner only.' });
+
+  const off = aiOffResponse(headers);
+  if (off) return off;
 
   let payload: any = {};
   try { payload = await req.json(); } catch (_e) { /* empty */ }

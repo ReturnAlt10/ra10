@@ -170,16 +170,11 @@
     try { sessionStorage.setItem('ra10_after_auth', location.pathname + location.search + location.hash); } catch (e) {}
   }
   function comingSoon() {
-    main.innerHTML = `<div class="sc-coming"><span class="sc-badge brand">Coming soon</span><h1 style="margin:12px 0 8px;font-size:clamp(1.8rem,1.2rem + 2vw,2.6rem)">RA10 for Schools</h1>
-      <p class="sc-muted">One membership for your whole school: every student and member of staff, every subject on RA10, and tools for teachers.</p>
-      <div class="sc-plan"><span class="sc-muted">EDU membership</span><b>£100<small style="font-size:1rem;color:var(--ink-2)">/year</small></b><span class="sc-muted">per school · unlimited students and staff</span></div>
-      <div class="sc-feats">
-        <div><b>🏫 Set up in minutes</b><br>Enter your website — our AI finds your logo and the subjects you teach.</div>
-        <div><b>👩‍🏫 Classes & assignments</b><br>Set topics, exact exam questions, quizzes or guide sections.</div>
-        <div><b>🔍 See every answer</b><br>Every question a student completes, what they wrote and their marks.</div>
-        <div><b>✦ AI progress analysis</b><br>Strengths, gaps and next steps for each student and class.</div>
-      </div>
-      <p class="sc-muted sc-small" style="margin-top:20px">School plans aren't on sale yet. If your school has been set up already, ask your EDU admin to invite you.</p></div>`;
+    main.innerHTML = `<div class="sc-coming"><span class="sc-badge brand">Moving to ProRevise</span><h1 style="margin:12px 0 8px;font-size:clamp(1.8rem,1.2rem + 2vw,2.6rem)">School plans are moving to ProRevise</h1>
+      <p class="sc-muted">RA10 doesn't sell school plans. School Pro is ProRevise's plan for schools and colleges. It isn't on sale yet.</p>
+      <div class="sc-plan"><span class="sc-muted">School Pro</span><b>£36 to £50</b><span class="sc-muted">per student a year, with a minimum of £1,500 a year</span></div>
+      <p>Email <a href="mailto:support@prorevise.co.uk">support@prorevise.co.uk</a> to ask about it.</p>
+      <p class="sc-muted sc-small" style="margin-top:20px">If your school is already set up on RA10, ask your EDU admin to invite you.</p></div>`;
   }
   function inviteScreen(inv) {
     main.innerHTML = `<div class="sc-coming"><div class="sc-hero" style="justify-content:center;text-align:left">${inv.logo_url ? `<span class="logo"><img src="${esc(inv.logo_url)}" alt=""></span>` : ''}<div><h1>Join ${esc(inv.school_name)}</h1><p>${esc(inv.invited_by)} added you as a ${esc(inv.role)}${(inv.classes || []).length ? ' to ' + esc(inv.classes.join(', ')) : ''}.</p></div></div>

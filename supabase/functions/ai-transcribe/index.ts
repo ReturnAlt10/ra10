@@ -11,6 +11,7 @@
 // plus optional OPENAI_VISION_MODELS / GEMINI_VISION_MODELS / OPENROUTER_VISION_MODELS.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireTermsAccepted } from "../_shared/legal.ts";
+import { aiOffResponse } from "../_shared/ai-off.ts";
 
 const ALLOWED_ORIGINS = [
   "https://ra10.co.uk",
@@ -121,6 +122,8 @@ async function transcribe(image: string, question: string): Promise<{ text: stri
 export default Deno.serve(async (req: Request) => {
   const headers = cors(req.headers.get("origin") || "");
   if (req.method === "OPTIONS") return new Response(null, { status: 200, headers });
+  const off = aiOffResponse(headers);
+  if (off) return off;
   const fail = (status: number, error: string) => new Response(JSON.stringify({ error }), { status, headers });
   try {
     if (req.method !== "POST") return fail(405, "Method not allowed");

@@ -31,7 +31,8 @@
 })();
 </script>
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" as="script" crossorigin>
-<link rel="preload" href="/refresh/site.js?v=20270128" as="script">
+<script src="/moving/move.js?v=4"></script>
+<link rel="preload" href="/refresh/site.js?v=20270129" as="script">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RA10 — Advanced Revision Site (BTEC, GCSE, A-LEVEL)</title>
 <meta name="description" content="Free BTEC Level 3 revision for IT, Business, Sport, Computing, Construction, Early Childhood Development, Engineering, Health and Social Care and Medical Science, plus A-Level Business (AQA and Edexcel), A-Level Psychology and OCR GCSE Computer Science. Flashcards, quizzes, predicted papers, study guides, wireframe and code tools, and AI assignment marking — all in one place.">
@@ -109,7 +110,7 @@
 })();
 </script>
 <!-- ra10-refresh: behaviour script (the stylesheets are linked statically at the end of <head>) -->
-<script src="/refresh/ra10-refresh.js?v=x4a20261116" defer></script>
+<script src="/refresh/ra10-refresh.js?v=x4a20261224" defer></script>
 <style id="hm-css">
 /* Homepage (signed-out) — one scoped system: ink, paper, one red accent. */
 #p-home{--hm-ink:#16130f;--hm-ink-2:#57534b;--hm-paper:#fffdf8;--hm-line:rgba(22,19,15,.09);--hm-red:#d20000;--hm-red-soft:#fde8e6;--hm-green:#15803d;--hm-r:22px}
@@ -1925,10 +1926,10 @@ body.home-signed-in.show-roadmap #p-home .hx-home > #roadmap{display:block !impo
   </div>
 
   <div class="card" id="upgrade-paused-card" style="max-width:760px;margin:var(--sp8) auto;padding:var(--sp6);border:1px solid var(--color-primary);background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(16,185,129,.08));text-align:center;display:none;">
-    <div style="font-size:var(--tx-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--sp3);">Transition period</div>
-    <h1 style="font-size:var(--tx-2xl);font-weight:400;margin-bottom:var(--sp4);line-height:1.1;">Everything is unlocked for now</h1>
-    <p style="color:var(--color-text);font-size:var(--tx-base);line-height:1.7;margin-bottom:var(--sp4);">RA10.CO.UK is turning into something new soon. While payments are paused, every signed-in account gets <strong>unlimited credits</strong> and full access to revision guides and premium features — completely free.</p>
-    <a class="btn btn-p" style="justify-content:center;" onclick="openSignInOverlayFallback()">Sign in to continue</a>
+    <div style="font-size:var(--tx-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--sp3);">Plans</div>
+    <h1 style="font-size:var(--tx-2xl);font-weight:400;margin-bottom:var(--sp4);line-height:1.1;">Plans are now on ProRevise</h1>
+    <p style="color:var(--color-text);font-size:var(--tx-base);line-height:1.7;margin-bottom:var(--sp4);">RA10 no longer sells plans. ProRevise has a Free plan, plus Pro from £6.99 a month and Family from £11.99 a month. You can try Pro free for 7 days without a card.</p>
+    <a class="btn btn-p" style="justify-content:center;text-decoration:none;" href="https://prorevise.co.uk/pricing">See ProRevise plans</a>
   </div>
 
   <div id="p-upgrade-content" style="display:none;">
@@ -3432,7 +3433,7 @@ body.home-signed-in.show-roadmap #p-home .hx-home > #roadmap{display:block !impo
 <script src="/refresh/ra10-subjects.js?v=20270112"></script>
 <script>(function(){var el=document.getElementById('hm-subjects');if(el&&window.RA10Subjects&&RA10Subjects.renderHome)RA10Subjects.renderHome(el);})();</script>
 <script src="/refresh/ra10-tasks.js?v=20261113"></script>
-<script src="/refresh/site.js?v=20270128"></script>
+<script src="/refresh/site.js?v=20270129"></script>
 <script src="/refresh/ra10-edu.js?v=20261126" defer></script>
 
 <!-- ============================================================
@@ -3540,7 +3541,7 @@ body.home-signed-in.show-roadmap #p-home .hx-home > #roadmap{display:block !impo
       <aside class="news-sidebar">
         <h3>Contents</h3>
         <ul>
-          <li><a href="#news-prorevise">RA10 is moving to ProRevise.co.uk, with subscriptions and Founder prices</a></li>
+          <li><a href="#news-prorevise">RA10 is moving to ProRevise.co.uk</a></li>
           <li><a href="#news-gcse-computer-science">NEW: OCR GCSE Computer Science (J277)</a></li>
           <li><a href="#news-examiner-highlights">AI Examiner: highlights on your answer, and “Rewrite for full marks”</a></li>
           <li><a href="#news-new-alevels">NEW: AQA A-Level Psychology and Pearson Edexcel A-Level Business</a></li>
@@ -3592,16 +3593,16 @@ body.home-signed-in.show-roadmap #p-home .hx-home > #roadmap{display:block !impo
       </aside>
 
       <section class="news-feed">
-        <article class="news-article" id="news-prorevise" data-category="roadmap" data-status="upcoming" data-date="2026-11-28">
+        <article class="news-article" id="news-prorevise" data-category="roadmap" data-status="live" data-date="2026-11-28">
           <div class="news-media" style="background:linear-gradient(120deg,#121735,#4f46e5,#e9a93a)">
             <svg viewBox="0 0 1200 300" aria-hidden="true"><rect width="1200" height="300" fill="none"/><circle cx="600" cy="150" r="104" fill="#fff" opacity=".16"/><text x="600" y="190" text-anchor="middle" font-size="120">🚀</text></svg>
           </div>
           <div class="news-content">
-            <div class="news-meta"><span>28.11.2026</span><span>Coming soon</span></div>
+            <div class="news-meta"><span>28.11.2026</span><span>Moving</span></div>
             <h2>RA10 is moving to ProRevise.co.uk</h2>
-            <p>Very soon, RA10 becomes ProRevise. Every account and all your data move over automatically: your progress, XP and saved work come with you, so you won't lose anything. Some people may need to reset their password once. We'll make that very simple and share a step-by-step guide before the move. On ProRevise everything gets better and faster, and the AI gets even smarter.</p>
-            <p>Subscriptions are finally arriving too. A Free plan stays, with Pro, Family and School Pro plans on top, a 7-day Pro trial with no card, and a Founder price of £24.99 a year for Pro if you join before 31 January 2027, locked for as long as you stay subscribed. <a href="/prorevise/">See the plans, prices and launch deals</a>.</p>
-            <div class="news-tags"><span class="news-tag">Coming soon</span><span class="news-tag">ProRevise</span><span class="news-tag">Subscriptions</span><span class="news-tag">Founder price</span></div>
+            <p>RA10 becomes ProRevise, and RA10 closes on 23 January 2027. Your account, XP, study streak, Study Hub lessons, flashcards and revision history move over for you. To sign in, go to <a href="https://prorevise.co.uk" style="color:inherit">prorevise.co.uk</a> and use the same email you use here. If you sign in with a password, choose "Forgot your password?" the first time, because we don't copy passwords.</p>
+            <p>ProRevise is free to use, with every revision guide, flashcard and quiz included. It has 12 A-Level subjects that RA10 doesn't: Accounting, Biology, Chemistry, Computer Science, Economics, Geography, Law, Maths, Philosophy, Physics, Politics and Religious Studies. GCSE Computer Science is there too, and more GCSE subjects are coming soon. Pro is £6.99 a month or £61.99 a year, and Family is £11.99 a month or £104.99 a year for up to 4 learners. You can try Pro free for 7 days without a card. Code EARLYBIRD25 takes 25% off your first year on a yearly plan until 31 January 2027. <a href="https://prorevise.co.uk/pricing" style="color:inherit">See the plans on ProRevise</a>.</p>
+            <div class="news-tags"><span class="news-tag">Moving</span><span class="news-tag">ProRevise</span><span class="news-tag">Subscriptions</span></div>
           </div>
         </article>
         <article class="news-article" id="news-gcse-computer-science" data-category="revision" data-status="live" data-date="2026-11-16">

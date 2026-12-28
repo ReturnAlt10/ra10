@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { askJson, hasProviders } from '../_shared/ai.ts';
+import { aiOff, aiOffResponse, AI_OFF_TEXT } from '../_shared/ai-off.ts';
 import { STUDY_HUB_SYSTEM, buildStudyHubPrompt, studyHubPostProcess, ANNOTATE_SYSTEM, buildAnnotatePrompt, cleanAnnotations, annotationsFromAwarded } from '../_shared/study_hub_examiner.ts';
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -1118,6 +1119,7 @@ async function assigned(ctx: Ctx, body: any) {
     row = { ...base, unit: T.unit, topic: T.topic, title: T.title, emoji: T.emoji, minutes: T.minutes, provider: T.provider,
       reason: `Set by your teacher: ${a.title}`, content: { ...(T.content || {}), template_id: T.id } };
   } else {
+    if (aiOff()) return { ok: false, code: 'ai_moved', error: AI_OFF_TEXT };
     if (!hasProviders()) return { ok: false, error: 'AI is not configured.' };
     const unit = clean(it.unit, 120), unitName = clean(body.unitName, 120) || unit, qual = clean(body.qual, 80) || 'BTEC / A-Level';
     const prof = await profile(ctx).catch(() => null);
@@ -1160,6 +1162,8 @@ serve(async (req) => {
   let body: any = {};
   try { body = await req.json(); } catch { body = {}; }
   const action = String(body?.action || '').trim().toLowerCase();
+  const off = ['create', 'mark', 'draft', 'rewrite-step', 'refine'].includes(action) ? aiOffResponse(headers) : null;
+  if (off) return off;
   try {
     if (action === 'plan') { const [p, a] = await Promise.all([profile(ctx), access(ctx)]); return json({ ok: true, ...p, access: a }, headers); }
     if (action === 'create') return json(await create(ctx, body), headers);

@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { askJson, hasProviders } from '../_shared/ai.ts';
+import { aiOffResponse } from '../_shared/ai-off.ts';
 import { askVisionJson, IMAGE_RE, MAX_IMAGE } from '../_shared/vision.ts';
 import { requireTermsAccepted } from '../_shared/legal.ts';
 
@@ -385,6 +386,8 @@ serve(async (req) => {
   try { body = await req.json(); } catch { body = {}; }
   const action = String(body?.action || '').trim().toLowerCase();
   const AI = new Set(['coach', 'coach-check', 'ajim', 'blurt', 'blurt-mark', 'pack', 'pack-notes', 'pack-mark', 'bug', 'bug-mark', 'scan-cards', 'drill']);
+  const off = AI.has(action) ? aiOffResponse(headers) : null;
+  if (off) return off;
   if (AI.has(action) && !hasProviders()) return json({ ok: false, error: 'AI is not configured.' }, headers, 503);
   try {
     const run: Record<string, () => Promise<any>> = {
